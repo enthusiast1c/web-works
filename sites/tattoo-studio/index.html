@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0e">
+  <meta name="description" content="СЛОЙ — тату-студия в Барнауле. Индивидуальные эскизы, графика, минимализм, блэкворк и реализм. Рассчитайте стоимость и запишитесь к мастеру.">
+  <title>СЛОЙ — тату-студия в Барнауле</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23c43535'/%3E%3Cpath d='M13 18 24 11l11 7-11 7-11-7Zm0 7 11 7 11-7m-22 7 11 7 11-7' fill='none' stroke='%23f5f0e9' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-layer" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="m7 3 3 5-2 2c1.4 3 3 4.6 6 6l2-2 5 3v2a2 2 0 0 1-2.2 2C10 20.2 3.8 14 3 5.2A2 2 0 0 1 5 3Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="m12 22 3.8-2.6C19 17.1 21 14 21 10V5l-9-3-9 3v5c0 4 2 7.1 5.2 9.4L12 22Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="СЛОЙ — в начало страницы">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-layer"/></svg></span>
+        <span>СЛОЙ<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#works">Работы</a>
+        <a href="#artists">Мастера</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+        <a class="nav-phone" href="tel:+79132114627">+7 (913) 211-46-27</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79132114627">+7 (913) 211-46-27</a>
+        <a class="button button-primary" href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+      </div>
+      <button class="menu-toggle icon-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Тату-студия в Барнауле</p>
+        <h1 id="hero-title">Татуировка<br>с&nbsp;характером<span class="accent">.</span></h1>
+        <p class="hero-copy">Рисуем эскизы под вашу идею, соблюдаем СанПиН и помогаем выбрать стиль на бесплатной консультации.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#calculator">Рассчитать стоимость <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <a class="button button-outline" href="#works">Смотреть работы <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="./assets/hero.webp" width="1200" height="800" fetchpriority="high" alt="Чёрная татуировка дракона на плече">
+      </div>
+      <dl class="hero-facts">
+        <div><dt>От 6 лет</dt><dd>опыт мастеров</dd></div>
+        <div><dt>100<span class="accent">%</span></dt><dd>одноразовые расходники</dd></div>
+        <div><dt>4,9 <svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></dt><dd>рейтинг на картах</dd></div>
+      </dl>
+    </section>
+
+    <section class="section container" id="works" aria-labelledby="works-title">
+      <div class="section-head">
+        <h2 id="works-title">Работы</h2>
+        <p>От тонкой линии до плотного чёрного. Выберите стиль и откройте работу, чтобы рассмотреть детали.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр по стилю">
+        <button type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" data-filter="graphics" aria-pressed="false">Графика</button>
+        <button type="button" data-filter="minimal" aria-pressed="false">Минимализм</button>
+        <button type="button" data-filter="blackwork" aria-pressed="false">Блэкворк</button>
+        <button type="button" data-filter="realism" aria-pressed="false">Реализм</button>
+      </div>
+      <div class="gallery" id="gallery">
+        <button class="work" type="button" data-style="graphics" data-artist="artem" aria-haspopup="dialog">
+          <img src="./assets/work-ridge.webp" width="510" height="510" loading="lazy" alt="Горный хребет и сосны на предплечье">
+          <span class="work-caption">
+            <strong class="work-name">Горный хребет</strong><span class="work-tag">Графика</span>
+            <span class="work-meta"><span class="work-zone">Предплечье</span> <span class="work-time">3 ч</span> <span>Мастер <span class="work-artist">Артём Серов</span></span></span>
+            <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></span>
+          </span>
+        </button>
+        <button class="work" type="button" data-style="minimal" data-artist="lera" aria-haspopup="dialog">
+          <img src="./assets/work-olive.webp" width="510" height="510" loading="lazy" alt="Тонкая оливковая ветвь на запястье">
+          <span class="work-caption">
+            <strong class="work-name">Оливковая ветвь</strong><span class="work-tag">Минимализм</span>
+            <span class="work-meta"><span class="work-zone">Запястье</span> <span class="work-time">1 ч</span> <span>Мастер <span class="work-artist">Лера Ким</span></span></span>
+            <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></span>
+          </span>
+        </button>
+        <button class="work" type="button" data-style="blackwork" data-artist="artem" aria-haspopup="dialog">
+          <img src="./assets/work-thorns.webp" width="510" height="510" loading="lazy" alt="Чёрные абстрактные шипы вокруг плеча">
+          <span class="work-caption">
+            <strong class="work-name">Шипы</strong><span class="work-tag">Блэкворк</span>
+            <span class="work-meta"><span class="work-zone">Плечо</span> <span class="work-time">5 ч</span> <span>Мастер <span class="work-artist">Артём Серов</span></span></span>
+            <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></span>
+          </span>
+        </button>
+        <button class="work" type="button" data-style="realism" data-artist="timur" aria-haspopup="dialog">
+          <img src="./assets/work-wolf.webp" width="510" height="510" loading="lazy" alt="Реалистичный портрет волка на плече">
+          <span class="work-caption">
+            <strong class="work-name">Волк</strong><span class="work-tag">Реализм</span>
+            <span class="work-meta"><span class="work-zone">Плечо</span> <span class="work-time">6 ч</span> <span>Мастер <span class="work-artist">Тимур Орлов</span></span></span>
+            <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></span>
+          </span>
+        </button>
+        <button class="work" type="button" data-style="graphics" data-artist="lera" aria-haspopup="dialog">
+          <img src="./assets/work-moth.webp" width="510" height="510" loading="lazy" alt="Графичная татуировка мотылька с раскрытыми крыльями">
+          <span class="work-caption">
+            <strong class="work-name">Мотылёк</strong><span class="work-tag">Графика</span>
+            <span class="work-meta"><span class="work-zone">Предплечье</span> <span class="work-time">3 ч</span> <span>Мастер <span class="work-artist">Лера Ким</span></span></span>
+            <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></span>
+          </span>
+        </button>
+        <button class="work" type="button" data-style="minimal" data-artist="lera" aria-haspopup="dialog">
+          <img src="./assets/work-stars.webp" width="510" height="510" loading="lazy" alt="Три маленькие контурные звезды на предплечье">
+          <span class="work-caption">
+            <strong class="work-name">Созвездие</strong><span class="work-tag">Минимализм</span>
+            <span class="work-meta"><span class="work-zone">Предплечье</span> <span class="work-time">1 ч</span> <span>Мастер <span class="work-artist">Лера Ким</span></span></span>
+            <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section band" id="artists" aria-labelledby="artists-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="artists-title">Мастера</h2>
+          <p>У каждого свой почерк. Выберите мастера, чьи работы ближе к вашей идее.</p>
+        </div>
+        <div class="artist-grid">
+          <article class="artist">
+            <img src="./assets/artist-artem.webp" width="508" height="609" alt="Артём Серов" loading="lazy">
+            <div class="artist-copy"><div class="artist-name"><h3>Артём Серов</h3><span>9 лет</span></div><p>Графика и блэкворк</p></div>
+            <a class="button button-outline artist-action" href="#booking" data-artist="artem">Записаться к Артёму <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+          </article>
+          <article class="artist">
+            <img src="./assets/artist-lera.webp" width="508" height="609" alt="Лера Ким" loading="lazy">
+            <div class="artist-copy"><div class="artist-name"><h3>Лера Ким</h3><span>6 лет</span></div><p>Минимализм и графика</p></div>
+            <a class="button button-outline artist-action" href="#booking" data-artist="lera">Записаться к Лере <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+          </article>
+          <article class="artist">
+            <img src="./assets/artist-timur.webp" width="508" height="609" alt="Тимур Орлов" loading="lazy">
+            <div class="artist-copy"><div class="artist-name"><h3>Тимур Орлов</h3><span>8 лет</span></div><p>Чёрно-серый реализм и перекрытия</p></div>
+            <a class="button button-outline artist-action" href="#booking" data-artist="timur">Записаться к Тимуру <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="calculator" aria-labelledby="calculator-title">
+      <div class="section-head">
+        <h2 id="calculator-title">Калькулятор</h2>
+        <p>Узнайте примерную цену и время сеанса. Точную стоимость мастер назовёт после обсуждения эскиза.</p>
+      </div>
+      <form class="booking-grid" id="booking-form">
+        <div class="estimate-panel">
+          <h3>Параметры татуировки</h3>
+          <fieldset aria-describedby="style-hint">
+            <legend>Стиль</legend>
+            <div class="style-options">
+              <label><input type="radio" name="style" value="graphics" checked><span><strong>Графика</strong><small></small></span></label>
+              <label><input type="radio" name="style" value="minimal"><span><strong>Минимализм</strong><small></small></span></label>
+              <label><input type="radio" name="style" value="blackwork"><span><strong>Блэкворк</strong><small></small></span></label>
+              <label><input type="radio" name="style" value="realism"><span><strong>Реализм</strong><small></small></span></label>
+            </div>
+            <p class="style-hint" id="style-hint" role="status"></p>
+          </fieldset>
+          <div class="size-field">
+            <div class="size-title"><label for="size">Примерный размер</label><span id="size-value" aria-hidden="true"></span></div>
+            <input id="size" name="size" type="range" min="5" max="35" value="12" step="1">
+            <div class="range-labels" aria-hidden="true"><span>5 см</span><span>35 см</span></div>
+          </div>
+          <label class="field">Зона тела
+            <span class="select-wrap"><select name="zone" id="zone">
+              <option value="forearm">Предплечье</option><option value="shoulder">Плечо</option><option value="leg">Нога</option><option value="back">Рёбра / спина</option>
+            </select><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></span>
+          </label>
+          <label class="cover-field"><input name="cover" type="checkbox"><span>Перекрытие старой тату / шрама</span><small>+25%</small></label>
+          <div class="estimate-result" role="status" aria-atomic="true">
+            <span>Предварительная стоимость</span>
+            <strong id="estimate-price"></strong>
+            <span id="estimate-time"></span>
+          </div>
+        </div>
+        <div class="booking-panel" id="booking" tabindex="-1">
+          <h3>Запись на сеанс</h3>
+          <div class="booking-fields">
+            <label class="field">Имя<input name="name" type="text" placeholder="Как к вам обращаться" autocomplete="given-name" minlength="2" maxlength="60" required></label>
+            <label class="field">Телефон
+              <span class="phone-wrap"><span class="phone-hint" aria-hidden="true"><span id="phone-prefix"></span><span id="phone-tail">+7-(9XX)-XXX-XX-XX</span></span><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-instruction" required></span>
+            </label>
+            <span class="visually-hidden" id="phone-instruction">Код +7 и первая цифра 9 подставляются автоматически. Можно вставить номер целиком.</span>
+            <div class="field-pair">
+              <label class="field">Мастер
+                <span class="select-wrap"><select id="artist" name="artist">
+                  <option value="">Любой мастер</option><option value="artem">Артём Серов</option><option value="lera">Лера Ким</option><option value="timur">Тимур Орлов</option>
+                </select><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></span>
+              </label>
+              <label class="field">Желаемая дата<input name="date" type="date" required></label>
+            </div>
+            <label class="field">Идея татуировки<textarea name="idea" rows="3" maxlength="600" placeholder="Расскажите, что хотите набить"></textarea></label>
+          </div>
+          <button class="button button-primary submit-button" type="submit">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          <p class="booking-note">Свяжемся с вами, чтобы обсудить эскиз и подтвердить дату.</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="section band" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="process-title">Как всё проходит</h2>
+          <p>От первого разговора до проверки заживления.</p>
+        </div>
+        <ol class="steps">
+          <li><span aria-hidden="true">01</span><h3>Консультация</h3><p>Обсуждаем идею, место и размер. Консультация бесплатная.</p></li>
+          <li><span aria-hidden="true">02</span><h3>Эскиз</h3><p>Мастер рисует эскиз под вас. Если нужно, вместе вносим правки.</p></li>
+          <li><span aria-hidden="true">03</span><h3>Сеанс</h3><p>Примеряем эскиз на коже и начинаем работу. По ходу делаем перерывы.</p></li>
+          <li><span aria-hidden="true">04</span><h3>Заживление</h3><p>Объясняем уход и остаёмся на связи, пока татуировка заживает.</p></li>
+        </ol>
+        <div class="sterility">
+          <svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>
+          <div><h3>Стерильность по санитарным правилам</h3><p>Стерильные одноразовые иглы и картриджи вскрываем при вас. Перед каждым сеансом дезинфицируем рабочие поверхности и меняем барьерную защиту.</p></div>
+        </div>
+        <div class="faq">
+          <h2 id="faq-title">Частые вопросы</h2>
+          <div class="faq-list" aria-labelledby="faq-title">
+            <details name="tattoo-faq"><summary>Насколько больно делать татуировку?<svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></summary><p>Ощущения зависят от места и вашей чувствительности. На предплечье обычно легче, чем на рёбрах. Если устанете, мастер сделает паузу.</p></details>
+            <details name="tattoo-faq"><summary>Как ухаживать за татуировкой?<svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></summary><p>Мастер объяснит, как обращаться с повязкой и ухаживать за кожей. До заживления избегайте бассейна, бани и прямого солнца, не трите татуировку.</p></details>
+            <details name="tattoo-faq"><summary>Есть ли противопоказания?<svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></summary><p>Если в выбранной зоне есть воспаление, перенесите запись. При кожных заболеваниях, склонности к рубцам или плохом заживлении обсудите татуировку с врачом до сеанса.</p></details>
+            <details name="tattoo-faq"><summary>Можно ли записаться до 18 лет?<svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></summary><p>В нашей студии сеансы только для клиентов от 18 лет. На первую встречу возьмите документ, подтверждающий возраст.</p></details>
+            <details name="tattoo-faq"><summary>Можно прийти со своим эскизом?<svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></summary><p>Да, покажите рисунок или референсы. Мастер предложит, как адаптировать идею под выбранное место и размер.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="reviews" aria-labelledby="reviews-title">
+      <div class="section-head reviews-head">
+        <h2 id="reviews-title">Отзывы</h2>
+        <div class="rating"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg><strong>4,9</strong><span>на 2ГИС и Яндекс Картах</span></div>
+      </div>
+      <div class="reviews-grid">
+        <article class="review"><div><h3>Даша Мельник</h3><span class="platform platform-gis">2ГИС</span></div><blockquote>«Это была моя первая тату. Лера трижды передвигала веточку на запястье, пока мы не нашли то самое место. На сеансе объясняла, что делает. Через две недели прислала ей фото, всё зажило ровно».</blockquote></article>
+        <article class="review"><div><h3>Кирилл Белов</h3><span class="platform platform-yandex">Яндекс Карты</span></div><blockquote>«Пришёл к Артёму с идеей про горы и парой фотографий из похода. Он упростил рисунок, и с расстояния теперь хорошо виден именно тот хребет. По времени и цене получилось как договорились».</blockquote></article>
+        <article class="review"><div><h3>Ольга Синицына</h3><span class="platform platform-gis">2ГИС</span></div><blockquote>«Тимур перекрыл старую надпись на плече. На консультации сразу объяснил, сколько места займёт новый рисунок. Сделали за два сеанса, старая надпись больше не просматривается».</blockquote></article>
+      </div>
+    </section>
+
+    <section class="contact-section band" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <h2 id="contacts-title">Контакты</h2>
+        <address class="contacts-grid">
+          <div class="contact"><span class="contact-label">Телефон</span><a class="contact-value" href="tel:+79132114627">+7 (913) 211-46-27</a><div class="contact-links">
+            <a href="https://wa.me/79132114627" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+            <a href="https://t.me/sloy_barnaul" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+          </div></div>
+          <div class="contact"><span class="contact-label">Адрес</span><span class="contact-value">Барнаул, ул. Гоголя, 47</span><div class="contact-links">
+            <a href="https://2gis.ru/barnaul/search/Гоголя%2047" target="_blank" rel="noopener noreferrer">2ГИС <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+            <a href="https://yandex.ru/maps/197/barnaul/?text=Барнаул%2C%20улица%20Гоголя%2C%2047" target="_blank" rel="noopener noreferrer">Яндекс Карты <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+          </div></div>
+          <div class="contact"><span class="contact-label">Режим работы</span><span class="contact-value">Ежедневно, 11:00–21:00</span><p>Принимаем по предварительной записи.</p></div>
+        </address>
+        <p class="copyright">© СЛОЙ, тату-студия в Барнауле</p>
+      </div>
+    </section>
+  </main>
+
+  <a class="mobile-action button button-primary" href="tel:+79132114627" hidden>Позвонить <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg></a>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="work-title">
+    <button class="dialog-close icon-button" type="button" data-close aria-label="Закрыть работу"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    <div class="lightbox-image" id="lightbox-image"></div>
+    <div class="lightbox-copy">
+      <h2 id="work-title"></h2>
+      <dl class="work-details"><div><dt>Стиль</dt><dd id="work-style"></dd></div><div><dt>Зона</dt><dd id="work-zone"></dd></div><div><dt>Время</dt><dd id="work-time"></dd></div><div><dt>Мастер</dt><dd id="work-artist"></dd></div></dl>
+      <a class="button button-primary" href="#booking" id="similar-work">Хочу похожую <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    </div>
+  </dialog>
+
+  <dialog class="receipt" id="receipt" aria-labelledby="receipt-title">
+    <div class="receipt-header"><span class="receipt-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><h2 id="receipt-title">Заявка принята</h2></div>
+    <p class="receipt-note">Свяжемся с вами, чтобы подтвердить дату.</p>
+    <dl id="receipt-details"></dl>
+    <div class="receipt-total"><span>Итого</span><div><strong id="receipt-price"></strong><span id="receipt-time"></span></div></div>
+    <button class="button button-primary" type="button" data-close>Готово</button>
+  </dialog>
+</body>
+</html>
