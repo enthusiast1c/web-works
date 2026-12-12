@@ -579,31 +579,47 @@ section[id] { scroll-margin-top: 20px; }
 .faq-list summary .icon { color: var(--wine); transition: transform .18s ease; }
 .faq-list details[open] summary .icon { transform: rotate(45deg); }
 .faq-list details p { padding: 0 22px 15px 0; color: var(--muted); }
-.contacts-section { padding-bottom: calc(88px + env(safe-area-inset-bottom)); background: #ecdcd4; }
-.contact-grid { display: grid; gap: 32px; }
+.contacts-section {
+  padding-block: 30px calc(78px + env(safe-area-inset-bottom));
+  border-top: 1px solid #d5c1b6;
+  background: #ecdcd4;
+}
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; }
+.contacts-section h2 { font-size: clamp(34px, 4vw, 42px); }
+.contact-hours, .contact-phone, .contact-address { display: flex; align-items: center; gap: 7px; }
+.contact-hours { margin-top: 7px; color: var(--muted); font-size: 13px; }
 .contact-phone {
-  display: inline-block;
-  margin-block: 16px 13px;
+  width: fit-content;
+  min-height: 44px;
   color: var(--wine);
-  font-size: clamp(23px, 5vw, 32px);
+  font-size: clamp(19px, 2.3vw, 23px);
   font-weight: 800;
 }
 .contact-phone:hover { text-decoration: underline; }
+.contact-address { min-height: 28px; font-style: normal; font-size: 14px; font-weight: 700; }
+.contact-hours .icon, .contact-address .icon { width: 17px; height: 17px; color: var(--wine); }
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px 10px;
+  gap: 6px;
+  margin-top: 3px;
 }
-.contact-address address, .contact-address p {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-style: normal;
+.contact-actions .button {
+  min-height: 44px;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  font-size: 12px;
 }
-.contact-address p { margin-block: 8px; }
-.contact-address .icon { color: var(--wine); }
-.map-links { column-gap: 17px; }
+.contact-actions .icon { width: 14px; height: 14px; }
+.contact-copyright {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #d5c1b6;
+  color: var(--muted);
+  font-size: 12px;
+}
 .mobile-actions {
   position: fixed;
   z-index: 3;
@@ -692,7 +708,7 @@ section[id] { scroll-margin-top: 20px; }
 }
 
 @media (max-width: 389px) {
-  .header-action .icon { display: none; }
+  .header-action .icon, .contact-actions .icon { display: none; }
 }
 
 @media (min-width: 570px) {
@@ -722,9 +738,16 @@ section[id] { scroll-margin-top: 20px; }
   .hero-details { font-size: 12px; }
   .booking-grid { grid-template-columns: 1.52fr 1fr; }
   .benefits, .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .faq-grid, .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 45px; }
-  .contact-address { align-self: end; }
+  .faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 45px; }
+  .contacts-section { padding-bottom: 24px; }
   .mobile-actions { display: none; }
+}
+
+@media (min-width: 768px) {
+  .contacts-section { padding-block: 48px 32px; }
+  .contact-grid { grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .contact-address { min-height: 44px; }
+  .contact-copyright { margin-top: 24px; }
 }
 
 @media (min-width: 960px) {
