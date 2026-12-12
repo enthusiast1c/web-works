@@ -383,11 +383,23 @@
 
   <dialog class="confirmation" id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
     <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть окно"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    <span class="confirmation-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-    <h2 id="confirmation-title">Заявка принята.</h2>
-    <p id="confirmation-message">Администратор свяжется с вами в течение 15 минут для подтверждения времени.</p>
-    <div class="confirmation-details"><strong id="confirmation-date"></strong><ul id="confirmation-services"></ul><p id="confirmation-total"></p></div>
-    <button class="button button-primary" type="button" data-close-dialog autofocus>Готово <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+    <div class="confirmation-header">
+      <span class="confirmation-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h2 id="confirmation-title">Заявка принята</h2>
+      <p id="confirmation-message">Администратор свяжется с вами в течение 15 минут для подтверждения времени.</p>
+    </div>
+    <div class="confirmation-details">
+      <strong id="confirmation-date"></strong>
+      <ul class="confirmation-services" id="confirmation-services" role="list"></ul>
+      <dl class="confirmation-total">
+        <dt>Итого</dt>
+        <dd>
+          <strong class="confirmation-price" id="confirmation-price"></strong>
+          <span class="confirmation-duration" id="confirmation-duration"></span>
+        </dd>
+      </dl>
+    </div>
+    <button class="button button-primary" type="button" data-close-dialog autofocus>Готово</button>
   </dialog>
 </body>
 </html>

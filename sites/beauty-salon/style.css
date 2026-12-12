@@ -628,26 +628,68 @@ section[id] { scroll-margin-top: 20px; }
 }
 .confirmation::backdrop { background: #251619a6; }
 .dialog-close { position: absolute; top: 10px; right: 10px; }
+.confirmation-header { text-align: center; }
 .confirmation-icon {
   display: grid;
   width: 48px;
   height: 48px;
-  margin-bottom: 13px;
+  margin: 0 auto 10px;
   place-items: center;
   border-radius: 50%;
   background: #efe2dd;
   color: var(--wine);
 }
-.confirmation h2 { margin-bottom: 10px; font-size: clamp(36px, 8vw, 48px); }
+.confirmation-header h2 { margin-bottom: 8px; font-size: clamp(36px, 8vw, 48px); }
+.confirmation-header p { max-width: 36ch; margin-inline: auto; color: var(--muted); line-height: 1.5; }
 .confirmation-details {
-  margin-top: 14px;
-  padding: 13px;
-  border-radius: 6px;
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--wash);
   font-size: 14px;
 }
-.confirmation-details ul { margin-block: 5px; padding-left: 18px; }
+.confirmation-services {
+  display: grid;
+  gap: 3px;
+  margin: 6px 0 0;
+  padding: 0;
+  color: var(--muted);
+  list-style: none;
+}
+.confirmation-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid #d5c5bb;
+}
+.confirmation-total dt { color: var(--muted); font-weight: 700; }
+.confirmation-total dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  margin: 0;
+  text-align: right;
+}
+.confirmation-price { color: var(--wine); font-size: 20px; font-weight: 800; line-height: 1.2; }
+.confirmation-duration {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e8dad3;
+  color: var(--wine-dark);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
 .confirmation .button { width: 100%; margin-top: 17px; }
+
+@media (max-height: 640px) {
+  .confirmation { scrollbar-gutter: stable both-edges; }
+}
 
 @media (max-width: 389px) {
   .header-action .icon { display: none; }

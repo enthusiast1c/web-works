@@ -41,6 +41,8 @@ const emptySelection = document.querySelector('#empty-selection');
 const totalPrice = document.querySelector('#total-price');
 const totalDuration = document.querySelector('#total-duration');
 const confirmation = document.querySelector('#confirmation');
+const confirmationPrice = document.querySelector('#confirmation-price');
+const confirmationDuration = document.querySelector('#confirmation-duration');
 const services = new Map();
 const selectedIds = new Set();
 const phoneTemplate = phoneInput.placeholder;
@@ -378,7 +380,8 @@ form.addEventListener('submit', (event) => {
     item.textContent = service.name;
     return item;
   }));
-  document.querySelector('#confirmation-total').textContent = `${displayPrice(amount, startingPrice)} · ${displayDuration(minutes)}`;
+  confirmationPrice.textContent = displayPrice(amount, startingPrice);
+  confirmationDuration.textContent = displayDuration(minutes);
   confirmation.showModal();
 
   form.reset();
@@ -392,7 +395,8 @@ confirmation.querySelectorAll('[data-close-dialog]').forEach((button) => {
 confirmation.addEventListener('close', () => {
   document.querySelector('#confirmation-date').textContent = '';
   document.querySelector('#confirmation-services').replaceChildren();
-  document.querySelector('#confirmation-total').textContent = '';
+  confirmationPrice.textContent = '';
+  confirmationDuration.textContent = '';
 });
 
 activateTab(tabButtons[0]);
