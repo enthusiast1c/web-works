@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Линия Света проектирует и монтирует натяжные потолки и встроенное освещение в Барнауле. Рассчитайте смету и запишитесь на бесплатный замер.">
+  <meta name="theme-color" content="#edece7">
+  <title>Линия Света — натяжные потолки и освещение в Барнауле</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151619'/%3E%3Cpath d='M13 44 31 16h20v7H35L17 51H9Z' fill='%23ffb957'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M8 3H4.8C3.8 3 3 3.8 3 4.8 3 13.7 10.3 21 19.2 21c1 0 1.8-.8 1.8-1.8V16l-5-2-2 2c-2.6-1.3-4.7-3.4-6-6l2-2-2-5Z"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.2 6.9 1-5 4.9 1.2 6.9-6.2-3.3L5.8 21 7 14.1 2 9.2l6.9-1L12 2Z"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Линия Света, начало страницы">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#151619"/><path d="M9 29 20 11h12v4.5h-9.5L11.5 33H6.5Z" fill="#ffb957"/></svg>
+        <span><strong>ЛИНИЯ СВЕТА</strong><small>ПОТОЛОЧНЫЕ СИСТЕМЫ</small></span>
+      </a>
+      <nav class="navigation" id="navigation" aria-label="Основная навигация">
+        <a href="#systems">Системы</a>
+        <a href="#estimate">Калькулятор</a>
+        <a href="#projects">Объекты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79635041226" aria-label="Позвонить по номеру +7 963 504-12-26">
+          <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg><span>+7 (963) 504-12-26</span>
+        </a>
+        <button class="button button-dark header-cta" type="button" data-book><span>На замер</span><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Открыть меню"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero paper-grid" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="technical hero-index"><span>01 //</span> Барнаул · монтаж от 3 часов</p>
+          <div class="hero-message">
+            <h1 id="hero-title">Потолки<br>в&nbsp;новом свете</h1>
+            <p class="hero-description">Проектируем теневые и&nbsp;парящие потолки со&nbsp;встроенным светом. Чистое примыкание без видимых щелей и&nbsp;резиновых вставок.</p>
+            <div class="hero-actions">
+              <a class="button button-amber" href="#estimate">Собрать смету <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+              <button class="button button-outline" type="button" data-book>Вызвать технолога</button>
+            </div>
+          </div>
+          <p class="hero-note"><span class="status-dot" aria-hidden="true"></span> Бесплатный лазерный замер в&nbsp;Барнауле</p>
+        </div>
+
+        <div class="simulator">
+          <div class="simulator-header">
+            <h2>Симулятор освещения</h2>
+            <span class="technical simulator-status"><span class="status-dot" aria-hidden="true"></span> Интерактив</span>
+          </div>
+          <div class="scene" id="scene">
+            <img class="scene-image" src="./assets/simulator.webp" width="1440" height="960" alt="Гостиная с матовым потолком, нишей для трека и панорамным окном" fetchpriority="high">
+            <span class="light-layer light-lines" aria-hidden="true"></span>
+            <svg class="scene-lights" viewBox="0 0 1536 1024" aria-hidden="true">
+              <defs>
+                <linearGradient id="spot-beam" x2="0" y2="1">
+                  <stop stop-color="#fff4d0" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#ffbf68" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="light-layer light-contour">
+                <path class="contour-wash" d="M0 413H1270L1536 273"/>
+                <path class="light-core" d="M0 413H1270L1536 273"/>
+              </g>
+              <g class="light-layer light-spots">
+                <path class="spot-rays" d="m410 230-150 513h300Zm360 0L610 770h320Zm340 0L951 752h318Z" fill="url(#spot-beam)"/>
+                <path class="spot-heads" d="M399 215h22l-3 17h-16Zm360 0h22l-3 17h-16Zm340 0h22l-3 17h-16Z"/>
+                <path class="light-core" d="M402 232h16m344 0h16m324 0h16"/>
+              </g>
+            </svg>
+            <span class="scene-corner corner-top" aria-hidden="true"></span>
+            <span class="scene-corner corner-bottom" aria-hidden="true"></span>
+          </div>
+          <fieldset class="light-controls">
+            <legend class="sr-only">Сценарии освещения</legend>
+            <label class="light-control"><span>Вечерний свет</span><input class="switch" type="checkbox" role="switch" data-light="evening" aria-controls="scene"></label>
+            <label class="light-control"><span>Парящий контур</span><input class="switch" type="checkbox" role="switch" data-light="contour" aria-controls="scene" checked></label>
+            <label class="light-control"><span>Световые линии</span><input class="switch" type="checkbox" role="switch" data-light="lines" aria-controls="scene"></label>
+            <label class="light-control"><span>Споты / Треки</span><input class="switch" type="checkbox" role="switch" data-light="spots" aria-controls="scene"></label>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section class="section systems dark-section dark-grid" id="systems" aria-labelledby="systems-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="technical section-index"><span>02 //</span> Конструкция</p><h2 id="systems-title">Узлы примыкания<br>в&nbsp;разрезе</h2></div>
+          <p>Посмотрите, как полотно крепится к&nbsp;стене, где проходит свет и&nbsp;куда убирается карниз.</p>
+        </div>
+        <div class="system-tabs" role="tablist" aria-label="Потолочные системы">
+          <button type="button" role="tab" id="tab-shadow" aria-selected="true" aria-controls="system-panel" data-system="shadow"><span>01</span> Теневой EuroKraab</button>
+          <button type="button" role="tab" id="tab-floating" aria-selected="false" aria-controls="system-panel" data-system="floating" tabindex="-1"><span>02</span> Парящий с LED</button>
+          <button type="button" role="tab" id="tab-line" aria-selected="false" aria-controls="system-panel" data-system="line" tabindex="-1"><span>03</span> Световые линии</button>
+          <button type="button" role="tab" id="tab-curtain" aria-selected="false" aria-controls="system-panel" data-system="curtain" tabindex="-1"><span>04</span> Скрытый карниз для штор</button>
+        </div>
+        <div class="system-panel" id="system-panel" role="tabpanel" aria-labelledby="tab-shadow" tabindex="0">
+          <figure class="section-drawing">
+            <figcaption class="technical"><span id="drawing-number">Разрез А–А / 01</span><span>Размеры, мм</span></figcaption>
+            <svg id="system-drawing" viewBox="0 0 520 280" role="img"></svg>
+            <p class="technical drawing-note">Схема узла · без масштаба</p>
+          </figure>
+          <div class="system-details">
+            <h3 id="system-name">Теневой EuroKraab</h3>
+            <p id="system-description"></p>
+            <div class="system-use">
+              <span class="technical">Где применяем</span>
+              <p id="system-application"></p>
+            </div>
+            <div class="system-pricing">
+              <p id="system-price" class="system-price"></p>
+              <a class="button button-amber" id="add-system" href="#estimate">Добавить в смету <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section estimate paper-grid" id="estimate" aria-labelledby="estimate-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="technical section-index"><span>03 //</span> Расчёт</p><h2 id="estimate-title">Чертёж-калькулятор</h2></div>
+          <p>Задайте размеры комнаты, выберите полотно и&nbsp;свет. Смета обновится сразу.</p>
+        </div>
+        <div class="estimate-layout">
+          <div class="estimate-controls" id="estimate-controls">
+            <div class="room-controls">
+              <div class="room-parameters">
+                <h3>Размеры комнаты</h3>
+                <div class="range-control">
+                  <label for="room-length">Длина</label>
+                  <output for="room-length" id="length-value">5 м</output>
+                  <input id="room-length" type="range" min="2" max="10" step=".1" value="5">
+                  <span class="technical range-limits" aria-hidden="true"><span>2 м</span><span>10 м</span></span>
+                </div>
+                <div class="range-control">
+                  <label for="room-width">Ширина</label>
+                  <output for="room-width" id="width-value">4 м</output>
+                  <input id="room-width" type="range" min="2" max="8" step=".1" value="4">
+                  <span class="technical range-limits" aria-hidden="true"><span>2 м</span><span>8 м</span></span>
+                </div>
+              </div>
+              <figure class="room-plan paper-grid">
+                <figcaption class="technical">План потолка</figcaption>
+                <svg id="room-drawing" viewBox="0 0 310 188" role="img"></svg>
+                <div class="plan-totals technical">
+                  <span>Площадь <strong id="area-value">20 м²</strong></span>
+                  <span>Периметр <strong id="perimeter-value">18 м.п.</strong></span>
+                </div>
+              </figure>
+            </div>
+            <div class="material-options">
+              <label for="fabric">Фактура полотна
+                <select id="fabric">
+                  <option value="matte">Матовый MSD</option><option value="satin">Сатин</option><option value="textile">Тканевый премиум</option>
+                </select>
+              </label>
+              <label for="profile">Профиль примыкания
+                <select id="profile">
+                  <option value="seamless">Бесщелевой</option><option value="shadow" selected>Теневой EuroKraab</option><option value="floating">Парящий с LED</option>
+                </select>
+              </label>
+              <p id="profile-note" class="material-note" hidden>Для тканевого полотна рассчитаем совместимый профиль с тем же типом примыкания.</p>
+            </div>
+            <div class="extras">
+              <h3>Освещение и дополнения</h3>
+              <div class="extra-row">
+                <span>Точечные светильники</span>
+                <div class="stepper" role="group" aria-label="Количество точечных светильников" data-counter="spots">
+                  <button type="button" data-step="-1" aria-label="Убрать точечный светильник"><svg class="icon" aria-hidden="true"><use href="#icon-minus"/></svg></button>
+                  <output id="spots-count" aria-live="polite">0 шт.</output>
+                  <button type="button" data-step="1" aria-label="Добавить точечный светильник"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+                </div>
+              </div>
+              <div class="extra-row">
+                <span>Световые линии</span>
+                <div class="stepper" role="group" aria-label="Длина световых линий" data-counter="line">
+                  <button type="button" data-step="-1" aria-label="Убавить метр световой линии"><svg class="icon" aria-hidden="true"><use href="#icon-minus"/></svg></button>
+                  <output id="line-count" aria-live="polite">0 м</output>
+                  <button type="button" data-step="1" aria-label="Добавить метр световой линии"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+                </div>
+              </div>
+              <label class="extra-row curtain-option"><span>Ниша под скрытый карниз<small>По короткой стене комнаты</small></span><input type="checkbox" id="curtain"></label>
+            </div>
+          </div>
+
+          <div class="quote" aria-labelledby="quote-title">
+            <div class="quote-heading"><h3 id="quote-title">Смета</h3><span class="technical">Предварительная</span></div>
+            <table class="quote-table">
+              <thead><tr><th scope="col">Позиция</th><th scope="col">Сумма, ₽</th></tr></thead>
+              <tbody id="quote-items"></tbody>
+            </table>
+            <div class="quote-total">
+              <span>Под ключ</span>
+              <output id="quote-total" aria-live="polite">0 ₽</output>
+            </div>
+            <button type="button" class="button button-dark quote-cta" data-book>Записаться на бесплатный замер <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></button>
+            <p class="quote-note">После замера проверим размеры и&nbsp;зафиксируем сумму в&nbsp;договоре.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="technical section-index"><span>04 //</span> Портфолио</p><h2 id="projects-title">Реализованные объекты<br>с&nbsp;открытой сметой</h2></div>
+          <div class="rating">
+            <strong><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg> 4,9</strong>
+            <span>Оценка на картах<br>2ГИС · Яндекс Карты</span>
+          </div>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <img src="./assets/kitchen-living.webp" width="960" height="640" alt="Кухня-гостиная с теневым потолком и встроенными треками" loading="lazy">
+            <div class="project-title"><h3>Кухня-гостиная</h3><span class="technical">28 м²</span></div>
+            <dl class="project-specs">
+              <div><dt>Система</dt><dd>EuroKraab + трек</dd></div>
+              <div><dt>Монтаж</dt><dd>7 часов</dd></div>
+              <div class="project-price"><dt>Под ключ</dt><dd>68 400 ₽</dd></div>
+            </dl>
+            <figure class="project-review">
+              <blockquote>«Стык по стене ровный даже над кухней. Отдельно включаем трек над столом, вечером этого света хватает».</blockquote>
+              <figcaption><span>Елена М.</span><span class="review-source source-2gis">2ГИС</span></figcaption>
+            </figure>
+          </article>
+          <article class="project">
+            <img src="./assets/bedroom.webp" width="960" height="640" alt="Спальня с тёплой подсветкой вдоль парящего потолка" loading="lazy">
+            <div class="project-title"><h3>Спальня</h3><span class="technical">16 м²</span></div>
+            <dl class="project-specs">
+              <div><dt>Система</dt><dd>Парящий контур</dd></div>
+              <div><dt>Монтаж</dt><dd>5 часов</dd></div>
+              <div class="project-price"><dt>Под ключ</dt><dd>42 800 ₽</dd></div>
+            </dl>
+            <figure class="project-review">
+              <blockquote>«Хотелось мягкого света перед сном. Технолог показал оттенки на замере, выбрали тёплый. Получилось как хотели».</blockquote>
+              <figcaption><span>Сергей К.</span><span class="review-source source-yandex">Яндекс Карты</span></figcaption>
+            </figure>
+          </article>
+          <article class="project">
+            <img src="./assets/corridor.webp" width="960" height="640" alt="Коридор с двумя световыми линиями в плоскости потолка" loading="lazy">
+            <div class="project-title"><h3>Коридор</h3><span class="technical">11 м²</span></div>
+            <dl class="project-specs">
+              <div><dt>Система</dt><dd>Световые линии</dd></div>
+              <div><dt>Монтаж</dt><dd>3,5 часа</dd></div>
+              <div class="project-price"><dt>Под ключ</dt><dd>36 900 ₽</dd></div>
+            </dl>
+            <figure class="project-review">
+              <blockquote>«В коридоре теперь светло от входа до шкафа. Линии вровень с потолком, никаких выступающих плафонов».</blockquote>
+              <figcaption><span>Анна В.</span><span class="review-source source-2gis">2ГИС</span></figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section standards" aria-labelledby="standards-title">
+      <div class="wrap standards-layout">
+        <div><p class="technical section-index"><span>05 //</span> Гарантии и монтаж</p><h2 id="standards-title">Технический<br> стандарт</h2></div>
+        <ol class="standard-list">
+          <li><span>01</span><div><h3>Композитные баллоны</h3><p>Для безопасного нагрева полотна используем композитные газовые баллоны.</p></div></li>
+          <li><span>02</span><div><h3>Чистый монтаж</h3><p>Сверлим стены перфоратором с пылеудалением и убираем за собой.</p></div></li>
+          <li><span>03</span><div><h3>Лазерный замер</h3><p>Выезжаем бесплатно с каталогом фактур и образцами профилей.</p></div></li>
+          <li><span>04</span><div><h3>Фиксированная смета</h3><p>Согласовываем материалы и свет, затем закрепляем цену в договоре.</p></div></li>
+          <li><span>05</span><div><h3>15 лет на полотно</h3><p>Срок и условия гарантии прописываем в договоре.</p></div></li>
+          <li><span>06</span><div><h3>5 лет на монтаж</h3><p>По гарантии проверим крепления и устраним дефекты монтажа.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contacts dark-section" id="contacts" aria-labelledby="contacts-title">
+      <div class="wrap">
+        <p class="technical section-index"><span>06 //</span> Барнаул</p>
+        <h2 id="contacts-title">Контакты</h2>
+        <div class="contact-grid">
+          <div class="contact-column">
+            <h3 class="technical">Телефон</h3>
+            <a class="contact-main" href="tel:+79635041226">+7 (963) 504-12-26</a>
+            <div class="contact-links">
+              <a href="https://wa.me/79635041226" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+              <a href="https://t.me/+79635041226" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            </div>
+          </div>
+          <div class="contact-column">
+            <h3 class="technical">Офис и выезд</h3>
+            <p class="contact-main">Барнаул, ул. Балтийская, 44</p>
+            <div class="contact-links">
+              <a href="https://2gis.ru/barnaul/search/Барнаул%2C%20Балтийская%20улица%2C%2044" target="_blank" rel="noopener noreferrer">2ГИС <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+              <a href="https://yandex.ru/maps/197/barnaul/?text=Барнаул%2C%20Балтийская%20улица%2C%2044" target="_blank" rel="noopener noreferrer">Яндекс Карты <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            </div>
+          </div>
+          <div class="contact-column">
+            <h3 class="technical">График</h3>
+            <p class="contact-main">Ежедневно, 09:00–20:00</p>
+            <p class="contact-note">Бесплатный выезд технолога по Барнаулу</p>
+          </div>
+        </div>
+        <p class="copyright">© <span id="copyright-year">2026</span> Линия Света</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobile-action">
+    <button class="button button-amber" type="button" data-book>Записаться на замер <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></button>
+  </div>
+
+  <dialog class="booking" id="booking" aria-labelledby="booking-title">
+    <div class="booking-body">
+      <button class="dialog-close" type="button" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <div id="booking-fields">
+        <h2 id="booking-title">Бесплатный замер</h2>
+        <p class="booking-intro">Технолог уточнит время выезда и привезёт образцы полотен и профилей.</p>
+        <form id="booking-form">
+          <label for="customer-name">Имя</label>
+          <input type="text" id="customer-name" name="name" autocomplete="given-name" maxlength="70" required>
+          <label for="customer-phone">Телефон</label>
+          <div class="phone-field">
+            <span class="phone-template" aria-hidden="true">+7-(9XX)-XXX-XX-XX</span>
+            <input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-error" required>
+          </div>
+          <p class="field-error" id="phone-error" hidden>Введите номер полностью в формате +7-(9XX)-XXX-XX-XX.</p>
+          <label for="customer-address">Адрес</label>
+          <input type="text" id="customer-address" name="address" autocomplete="street-address" maxlength="150" required>
+          <label for="customer-time">Удобное время</label>
+          <select id="customer-time" name="time" required>
+            <option value="">Выберите интервал</option>
+            <option>09:00–12:00</option><option>12:00–16:00</option><option>16:00–20:00</option><option>В любое время</option>
+          </select>
+          <button class="button button-amber" type="submit">Записаться на замер <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        </form>
+      </div>
+      <div class="receipt" id="booking-receipt" hidden>
+        <div class="receipt-heading">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Z"/><path d="M8 8h8m-8 4h6"/></svg>
+          <h2 id="receipt-title" tabindex="-1">Заявка принята</h2>
+        </div>
+        <p class="booking-intro">Свяжемся с вами, чтобы подтвердить время замера.</p>
+        <dl id="receipt-details"></dl>
+        <div class="receipt-total"><span>Итого по смете</span><strong id="receipt-total"></strong></div>
+        <button class="button button-dark" type="button" data-close>Готово</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
