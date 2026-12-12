@@ -15,7 +15,7 @@
     h1 { font-size: clamp(48px, 8vw, 94px); }
     h2 { font-size: 41px; }
     header p { margin-top: 12px; color: #625655; }
-    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 420px)); gap: 20px; margin-top: 35px; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr)); gap: 20px; margin-top: 35px; }
     .project { display: block; overflow: hidden; border: 1px solid #ded3ca; border-radius: 9px; background: #fffdfa; color: inherit; text-decoration: none; }
     .project:focus-visible { outline: 2px solid #6d3d44; outline-offset: 4px; }
     .preview { overflow: hidden; aspect-ratio: 1.65; background: #b7a08e; }
@@ -26,6 +26,13 @@
     .project-action { display: inline-flex; align-items: center; gap: 8px; color: #6d3d44; font-weight: 700; }
     .project:hover .project-action { text-decoration: underline; }
     .project-action svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .project-cleaning { border-color: #cbd9ce; }
+    .project-cleaning .preview { position: relative; background: #e0eade; }
+    .project-cleaning .preview img { position: absolute; inset: 0; object-position: center 58%; }
+    .project-cleaning .preview img + img { clip-path: inset(0 53% 0 0); }
+    .project-cleaning .preview::after { position: absolute; inset: 0 auto 0 47%; width: 2px; content: ""; background: #fff; pointer-events: none; }
+    .project-cleaning .project-action { color: #0f4c3a; }
+    .project-tag { display: inline-block; margin-bottom: 8px; padding: 3px 8px; border-radius: 6px; background: #e6f0df; color: #0f4c3a; font-size: 12px; font-weight: 700; }
     @media (prefers-reduced-motion: reduce) { .preview img { transition: none; } }
   </style>
 </head>
@@ -46,6 +53,18 @@
         <div class="project-copy">
           <h2>СЛОЙ</h2>
           <p>Тату-студия в Барнауле с галереей работ, калькулятором стоимости и записью к мастеру.</p>
+          <span class="project-action">Открыть сайт <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="project project-cleaning" href="./cleaning/">
+        <div class="preview">
+          <img src="./cleaning/assets/sofa.webp" width="1440" height="960" alt="">
+          <img src="./cleaning/assets/sofa-before.webp" width="1440" height="960" alt="">
+        </div>
+        <div class="project-copy">
+          <span class="project-tag">Химчистка</span>
+          <h2>Чистый Дом</h2>
+          <p>До / После на первом экране, каталог с корзиной и интерактивный гид по пятнам.</p>
           <span class="project-action">Открыть сайт <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
         </div>
       </a>

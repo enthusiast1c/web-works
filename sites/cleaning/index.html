@@ -1,0 +1,411 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Чистый Дом — выездная химчистка мебели, матрасов и ковров в Барнауле. Сравните результат, соберите заказ и выберите дату выезда.">
+  <meta name="theme-color" content="#f3f6f4">
+  <title>Чистый Дом — выездная химчистка в Барнауле</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230f4c3a'/%3E%3Cpath d='m9 19 11-9 11 9M12 17v12h16V17m-8 2v7m-3.5-3.5h7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v12h14V9m-7 2v7m-3.5-3.5h7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.5 3.5 10 8l-2.4 2.4a15 15 0 0 0 6 6L16 14l4.5 2.5v3a1 1 0 0 1-1 1C10.7 20.5 3.5 13.3 3.5 4.5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3c0 4 3 7 7 7-4 0-7 3-7 7 0-4-3-7-7-7 4 0 7-3 7-7Zm9 11v7m-3.5-3.5h7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v5c0 4.5-3 7.8-8 10-5-2.2-8-5.5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h12a2.5 2.5 0 1 0-2.5-2.5M3 12h16a2.5 2.5 0 1 1-2.5 2.5M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M13 4h7v7L10 21l-7-7L13 4Z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l1.5 13h-19L4 8Zm4 1V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><path d="M7 16c0-2 2-4 5-4s5 2 5 4c0 2-1.6 3.2-3 3.2-.8 0-1.3-.6-2-.6s-1.2.6-2 .6c-1.4 0-3-1.2-3-3.2Z"/><ellipse cx="9" cy="6.5" rx="1.5" ry="2"/><ellipse cx="15" cy="6.5" rx="1.5" ry="2"/><ellipse cx="4.3" cy="10.6" rx="1.4" ry="1.8" transform="rotate(-20 4.3 10.6)"/><ellipse cx="19.7" cy="10.6" rx="1.4" ry="1.8" transform="rotate(20 19.7 10.6)"/></symbol>
+    <symbol id="i-steam" viewBox="0 0 24 24"><path d="M4 19h16M7 15c-2-2-2-4 0-6 1-1 1-2 0-4m5 10c-2-2-2-4 0-6 1-1 1-2 0-4m5 10c-2-2-2-4 0-6 1-1 1-2 0-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="p-sofa" viewBox="0 0 64 48"><path d="M11 25v-8c0-5 3-8 8-8h26c5 0 8 3 8 8v8M17 37v4m30-4v4M32 10v15m-16 0h32M6 23a5 5 0 0 1 10 0v7h32v-7a5 5 0 0 1 10 0v10a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4Z"/></symbol>
+    <symbol id="p-sectional" viewBox="0 0 64 48"><path d="M11 22v-7c0-4 3-7 7-7h29c4 0 7 3 7 7v6M30 9v15m-17 1h35M8 22a4 4 0 0 1 8 0v7h32v-7a4 4 0 0 1 8 0v16a4 4 0 0 1-4 4H39a3 3 0 0 1-3-3v-4H11a3 3 0 0 1-3-3Zm6 13v4m36 3v3"/></symbol>
+    <symbol id="p-armchair" viewBox="0 0 64 48"><path d="M17 23v-7a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v7M20 37l-2 4m26-4 2 4M13 21a5 5 0 0 1 10 0v6h18v-6a5 5 0 0 1 10 0v11a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5Z"/></symbol>
+    <symbol id="p-chair" viewBox="0 0 64 48"><path d="M21 25V14a6 6 0 0 1 6-6h10a6 6 0 0 1 6 6v11m-20 8-3 9m21-9 3 9M27 13v10m10-10v10"/><rect x="18" y="25" width="28" height="8" rx="4"/></symbol>
+    <symbol id="p-mattress" viewBox="0 0 64 48"><path d="m9 22 17-11a7 7 0 0 1 7-1l21 8a4 4 0 0 1 2 6L39 37a7 7 0 0 1-7 1L11 30c-4-1-5-5-2-8Zm-1 4v6c0 2 1 3 3 4l21 8a7 7 0 0 0 7-1l16-12c1-1 2-2 2-4v-5M20 17l24 10m-15-16 25 10M13 22l24 10m7-16L26 30m11-17L19 27m32-8L33 33"/></symbol>
+    <symbol id="p-rug" viewBox="0 0 64 48"><path d="m17 9 36 7-7 23-36-7 7-23Zm4 6 25 5-4 13-25-5 4-13Zm-3-5-2-4m9 5-1-4m8 5-1-4m8 6-1-4m8 5-1-4m8 5-1-4M11 32l1 5m6-4 1 5m6-3 1 5m6-4 1 5m6-4 1 5m6-3 1 5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg></span>
+        Чистый Дом
+      </a>
+      <nav class="navigation" id="navigation" aria-label="Главное меню">
+        <a href="#results">До / После</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#guide">Гид по пятнам</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+79646021080" aria-label="Позвонить +7 964 602-10-80"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 964 602-10-80</span></a>
+      <a class="button button-primary header-cta" href="#catalog" aria-label="Заказать чистку">Заказать<span>чистку</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Открыть меню"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-intro">
+          <p class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Выездная химчистка в Барнауле</p>
+          <h1 id="hero-title">Чистая мебель <em>у&nbsp;вас дома</em></h1>
+          <p class="hero-offer">Диваны, матрасы и&nbsp;ковры чистим на&nbsp;месте. Выберите услуги, чтобы сразу узнать стоимость и&nbsp;время работы.</p>
+          <a class="button button-primary hero-cta" href="#catalog">Выбрать услуги <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="comparison-board" id="results">
+          <div class="comparison-toolbar">
+            <div class="comparison-title">
+              <h2>До <span>/</span> После</h2>
+              <p>Потяните за разделитель</p>
+            </div>
+            <div class="case-tabs" role="tablist" aria-label="Кейсы химчистки">
+              <button type="button" id="tab-sofa" role="tab" aria-selected="true" aria-controls="case-panel" data-key="sofa">Угловой диван</button>
+              <button type="button" id="tab-mattress" role="tab" aria-selected="false" aria-controls="case-panel" tabindex="-1" data-key="mattress">Матрас</button>
+              <button type="button" id="tab-rug" role="tab" aria-selected="false" aria-controls="case-panel" tabindex="-1" data-key="rug">Ковёр</button>
+            </div>
+          </div>
+          <div id="case-panel" role="tabpanel" aria-labelledby="tab-sofa">
+            <div class="comparison" data-case="sofa">
+              <img class="comparison-after" src="./assets/sofa.webp" alt="Угловой диван после чистки" width="1440" height="960" fetchpriority="high" decoding="async">
+              <img class="comparison-before" src="./assets/sofa-before.webp" alt="Угловой диван с засаленной тканью и разводами до чистки" width="1440" height="960" fetchpriority="high" decoding="async">
+              <span class="comparison-label label-before" aria-hidden="true">До</span>
+              <span class="comparison-label label-after" aria-hidden="true">После</span>
+              <div class="comparison-divider" aria-hidden="true"><span class="comparison-handle"><svg class="icon"><use href="#i-split"/></svg></span></div>
+              <input class="comparison-input" type="range" min="0" max="100" value="50" aria-label="Доля фотографии до чистки" aria-valuetext="До 50%, после 50%">
+            </div>
+            <dl class="case-details">
+              <div><dt>Задача</dt><dd id="case-stains">Убрать засаленность, разводы от чая и следы лап</dd></div>
+              <div><dt>Время</dt><dd id="case-time">1 ч 30 мин</dd></div>
+              <div><dt>Цена</dt><dd id="case-price">4 200 ₽</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="wrap">
+        <div class="section-head catalog-head">
+          <div><h2 id="catalog-title" tabindex="-1">Соберите свой заказ</h2><p>Добавьте предметы и услуги. Цена и время появятся в корзине.</p></div>
+          <span class="minimum-chip"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>Минимальный выезд 2 000 ₽</span>
+        </div>
+        <div class="products">
+          <article class="product" data-item="straight" data-price="2900" data-minutes="65">
+            <div class="product-top">
+              <span class="product-figure"><svg class="icon" aria-hidden="true"><use href="#p-sofa"/></svg></span>
+              <span class="product-badge">1 ч 5 мин</span>
+            </div>
+            <div class="product-name"><h3>Прямой диван</h3><p>Два или три места</p></div>
+            <div class="product-bottom">
+              <p class="product-price"><strong>2&nbsp;900&nbsp;₽</strong></p>
+              <div class="product-control">
+                <button class="add-button" type="button" data-step="add" aria-label="Добавить: Прямой диван"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+                <div class="stepper" role="group" aria-label="Прямой диван" hidden>
+                  <button type="button" data-step="-1" aria-label="Уменьшить: Прямой диван"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <span class="quantity">0</span>
+                  <button type="button" data-step="1" aria-label="Увеличить: Прямой диван"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="product" data-item="sectional" data-price="4200" data-minutes="90">
+            <div class="product-top">
+              <span class="product-figure"><svg class="icon" aria-hidden="true"><use href="#p-sectional"/></svg></span>
+              <span class="product-badge product-badge-popular">Хит</span>
+            </div>
+            <div class="product-name"><h3>Угловой диван</h3><p>С секцией для ног <span class="product-duration">· 1 ч 30 мин</span></p></div>
+            <div class="product-bottom">
+              <p class="product-price"><strong>4&nbsp;200&nbsp;₽</strong></p>
+              <div class="product-control">
+                <button class="add-button" type="button" data-step="add" aria-label="Добавить: Угловой диван"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+                <div class="stepper" role="group" aria-label="Угловой диван" hidden>
+                  <button type="button" data-step="-1" aria-label="Уменьшить: Угловой диван"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <span class="quantity">0</span>
+                  <button type="button" data-step="1" aria-label="Увеличить: Угловой диван"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="product" data-item="armchair" data-price="1200" data-minutes="30">
+            <div class="product-top">
+              <span class="product-figure"><svg class="icon" aria-hidden="true"><use href="#p-armchair"/></svg></span>
+              <span class="product-badge">30 мин</span>
+            </div>
+            <div class="product-name"><h3>Кресло</h3><p>С мягкой обивкой</p></div>
+            <div class="product-bottom">
+              <p class="product-price"><strong>1&nbsp;200&nbsp;₽</strong></p>
+              <div class="product-control">
+                <button class="add-button" type="button" data-step="add" aria-label="Добавить: Кресло"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+                <div class="stepper" role="group" aria-label="Кресло" hidden>
+                  <button type="button" data-step="-1" aria-label="Уменьшить: Кресло"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <span class="quantity">0</span>
+                  <button type="button" data-step="1" aria-label="Увеличить: Кресло"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="product" data-item="chair" data-price="550" data-minutes="15">
+            <div class="product-top">
+              <span class="product-figure"><svg class="icon" aria-hidden="true"><use href="#p-chair"/></svg></span>
+              <span class="product-badge">15 мин</span>
+            </div>
+            <div class="product-name"><h3>Стулья</h3><p>Цена за один стул</p></div>
+            <div class="product-bottom">
+              <p class="product-price"><strong>550&nbsp;₽</strong></p>
+              <div class="product-control">
+                <button class="add-button" type="button" data-step="add" aria-label="Добавить: Стулья"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+                <div class="stepper" role="group" aria-label="Стулья" hidden>
+                  <button type="button" data-step="-1" aria-label="Уменьшить: Стулья"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <span class="quantity">0</span>
+                  <button type="button" data-step="1" aria-label="Увеличить: Стулья"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="product" data-item="mattress" data-price="3600" data-minutes="75">
+            <div class="product-top">
+              <span class="product-figure"><svg class="icon" aria-hidden="true"><use href="#p-mattress"/></svg></span>
+              <span class="product-badge">1 ч 15 мин</span>
+            </div>
+            <div class="product-name"><h3>Матрас</h3><p>Двуспальный, с двух сторон</p></div>
+            <div class="product-bottom">
+              <p class="product-price"><strong>3&nbsp;600&nbsp;₽</strong></p>
+              <div class="product-control">
+                <button class="add-button" type="button" data-step="add" aria-label="Добавить: Матрас"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+                <div class="stepper" role="group" aria-label="Матрас" hidden>
+                  <button type="button" data-step="-1" aria-label="Уменьшить: Матрас"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <span class="quantity">0</span>
+                  <button type="button" data-step="1" aria-label="Увеличить: Матрас"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="product" data-item="rug" data-price="420" data-minutes="7">
+            <div class="product-top">
+              <span class="product-figure"><svg class="icon" aria-hidden="true"><use href="#p-rug"/></svg></span>
+              <span class="product-badge">7 мин / м²</span>
+            </div>
+            <div class="product-name"><h3>Ковёр</h3><p>Площадь от 2 до 20 м²</p></div>
+            <div class="rug-area" hidden><label for="rug-area">Площадь ковра</label><input id="rug-area" type="range" min="2" max="20" value="2" aria-valuetext="2 м²"></div>
+            <div class="product-bottom">
+              <p class="product-price"><strong>420&nbsp;₽</strong> <span>/ м²</span></p>
+              <div class="product-control">
+                <button class="add-button" type="button" data-step="add" aria-label="Добавить: Ковёр"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+                <div class="stepper" role="group" aria-label="Ковёр" hidden>
+                  <button type="button" data-step="-1" aria-label="Уменьшить: Ковёр"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <span class="quantity">0</span>
+                  <button type="button" data-step="1" aria-label="Увеличить: Ковёр"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="extras">
+          <div class="extras-head"><h3>Дополнительные услуги</h3><p>Доступны к выбранным предметам.</p></div>
+          <div class="extras-grid">
+            <article class="extra" data-item="odor" data-price="700" data-minutes="20" data-extra>
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg></span>
+              <div class="product-name"><h4>Запах и метки животных</h4><p>+700 ₽ · +20 мин</p></div>
+              <div class="product-control"><button class="add-button" type="button" data-step="add" aria-label="Добавить: Запах и метки животных" disabled><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+              <div class="stepper" role="group" aria-label="Запах и метки животных" hidden>
+                <button type="button" data-step="-1" aria-label="Уменьшить: Запах и метки животных"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <span class="quantity">0</span>
+                <button type="button" data-step="1" aria-label="Увеличить: Запах и метки животных"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div></div>
+            </article>
+            <article class="extra" data-item="steam" data-price="550" data-minutes="20" data-extra>
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-steam"/></svg></span>
+              <div class="product-name"><h4>Обработка паром</h4><p>+550 ₽ · +20 мин</p></div>
+              <div class="product-control"><button class="add-button" type="button" data-step="add" aria-label="Добавить: Обработка паром" disabled><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+              <div class="stepper" role="group" aria-label="Обработка паром" hidden>
+                <button type="button" data-step="-1" aria-label="Уменьшить: Обработка паром"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <span class="quantity">0</span>
+                <button type="button" data-step="1" aria-label="Увеличить: Обработка паром"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div></div>
+            </article>
+            <article class="extra" data-item="drying" data-price="600" data-minutes="25" data-extra>
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span>
+              <div class="product-name"><h4>Ускоренная сушка</h4><p>+600 ₽ · +25 мин</p></div>
+              <div class="product-control"><button class="add-button" type="button" data-step="add" aria-label="Добавить: Ускоренная сушка" disabled><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+              <div class="stepper" role="group" aria-label="Ускоренная сушка" hidden>
+                <button type="button" data-step="-1" aria-label="Уменьшить: Ускоренная сушка"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <span class="quantity">0</span>
+                <button type="button" data-step="1" aria-label="Увеличить: Ускоренная сушка"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="guide" aria-labelledby="guide-title">
+      <div class="guide">
+        <div class="guide-intro">
+          <h2 id="guide-title">Гид по&nbsp;пятнам</h2>
+          <p>Выберите, с чем столкнулись. Подскажем, как будем чистить и чего ждать.</p>
+          <div class="guide-tabs" role="tablist" aria-label="Тип загрязнения" aria-orientation="vertical">
+            <button type="button" role="tab" id="guide-coffee" aria-selected="true" aria-controls="guide-panel" data-key="coffee">Кофе и вино <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" role="tab" id="guide-pets" aria-selected="false" aria-controls="guide-panel" tabindex="-1" data-key="pets">Запах и метки питомцев <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" role="tab" id="guide-marker" aria-selected="false" aria-controls="guide-panel" tabindex="-1" data-key="marker">Фломастеры и пластилин <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" role="tab" id="guide-allergens" aria-selected="false" aria-controls="guide-panel" tabindex="-1" data-key="allergens">Пылевые клещи и аллергены <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" role="tab" id="guide-yellow" aria-selected="false" aria-controls="guide-panel" tabindex="-1" data-key="yellow">Старые жёлтые разводы <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <article class="guide-card" id="guide-panel" role="tabpanel" aria-labelledby="guide-coffee" tabindex="0">
+          <div class="guide-card-head"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="guide-time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="guide-time">15–25 мин</span></span></div>
+          <h3 id="guide-topic">Кофе и вино</h3>
+          <dl class="guide-facts">
+            <div><dt>Чем работаем</dt><dd id="guide-method">Пятновыводителем для напитков. Затем промываем ткань экстрактором.</dd></div>
+            <div><dt>Ткань и дети</dt><dd id="guide-care">Проверяем стойкость цвета на скрытом участке. После высыхания обивкой можно пользоваться.</dd></div>
+          </dl>
+          <div class="guide-outlook"><strong>Прогноз</strong><p id="guide-outlook">Свежие пятна обычно уходят полностью. На светлой ткани после старого вина может остаться тень.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="assurance" aria-labelledby="assurance-title">
+      <div class="section-head"><div><h2 id="assurance-title">Без сюрпризов</h2></div></div>
+      <div class="assurance-grid">
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span><div><h3>Обивка сохнет 2–4 часа</h3><p>При проветривании. Для плотной ткани может понадобиться больше времени. Мастер подскажет после чистки.</p></div></article>
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>Дома с детьми и питомцами</h3><p>Подбираем состав под ткань и промываем обивку. Дети и животные могут пользоваться мебелью после высыхания.</p></div></article>
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span><div><h3>Цена известна заранее</h3><p>Подтверждаем стоимость до начала работ. Выезд по Барнаулу входит в сумму заказа.</p></div></article>
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg></span><div><h3>Подготовка займёт пару минут</h3><p>Уберите пледы и вещи с мебели, освободите подход. Для работы нужны розетка и доступ к воде.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="reviews" aria-labelledby="reviews-title">
+      <div class="section-head reviews-head">
+        <div><h2 id="reviews-title">Что говорят клиенты</h2></div>
+        <div class="rating"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><strong>4,9</strong><span>в 2ГИС и Яндекс Картах</span></div>
+      </div>
+      <div class="review-track" aria-label="Отзывы клиентов" tabindex="0">
+        <article class="review">
+          <div class="review-head"><h3>Анна С.</h3><span class="platform platform-gis">2ГИС</span></div>
+          <p class="review-service">Угловой диван · 4 200 ₽</p>
+          <blockquote>«После детского дня рождения на сиденье был сок, на подлокотнике — шоколад. Всё отмылось. Мастер приехал вовремя, заплатила ровно сколько договорились».</blockquote>
+        </article>
+        <article class="review">
+          <div class="review-head"><h3>Максим Г.</h3><span class="platform platform-yandex">Яндекс Карты</span></div>
+          <p class="review-service">Матрас с двух сторон · 3 600 ₽</p>
+          <blockquote>«Чистили матрас после арендаторов. Мастер показал результат с обеих сторон и объяснил, как лучше просушить. Утром приехал, вечером уже застелили постель».</blockquote>
+        </article>
+        <article class="review">
+          <div class="review-head"><h3>Елена М.</h3><span class="platform platform-gis">2ГИС</span></div>
+          <p class="review-service">Ковёр 6 м² и кресло · 3 720 ₽</p>
+          <blockquote>«Ковёр снова светлый, ворс поднялся. Удобно, что тяжёлый ковёр никуда не пришлось везти. Заодно почистили кресло в детской».</blockquote>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contacts" id="contacts" aria-labelledby="contacts-title">
+    <div class="wrap">
+      <h2 id="contacts-title">Контакты</h2>
+      <div class="contact-grid">
+        <div class="contact">
+          <h3>Телефон</h3>
+          <a class="contact-value" href="tel:+79646021080">+7 964 602-10-80</a>
+          <div class="contact-links">
+            <a href="https://wa.me/79646021080" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            <a href="https://t.me/+79646021080" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+        </div>
+        <div class="contact">
+          <h3>Зона выезда</h3>
+          <p class="contact-value">Барнаул и пригород</p>
+          <div class="contact-links">
+            <a href="https://2gis.ru/barnaul/search/Химчистка%20мебели" target="_blank" rel="noopener noreferrer">2ГИС <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            <a href="https://yandex.ru/maps/197/barnaul/search/химчистка%20мебели/" target="_blank" rel="noopener noreferrer">Яндекс Карты <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+        </div>
+        <div class="contact">
+          <h3>Режим работы</h3>
+          <p class="contact-value">Ежедневно, 08:00–22:00</p>
+          <p>При свободном времени — выезд в день обращения.</p>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Чистый Дом</p>
+    </div>
+  </footer>
+
+  <aside class="cart-shell" id="cart" aria-label="Корзина заказа" inert>
+    <div class="cart-bar">
+      <div class="cart-values" aria-live="polite" aria-atomic="true">
+        <span class="cart-icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
+        <div class="cart-copy">
+          <div class="cart-line"><strong id="cart-total"></strong><span id="cart-count"></span></div>
+          <p><span id="cart-time"></span><span id="cart-minimum" hidden> · Мин. выезд</span></p>
+        </div>
+      </div>
+      <button class="button button-lime" id="checkout-button" type="button" aria-haspopup="dialog">Оформить выезд <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </aside>
+
+  <dialog class="order-dialog" id="checkout" aria-labelledby="checkout-title">
+    <div class="dialog-head">
+      <div><h2 id="checkout-title">Оформить выезд</h2><p>Проверьте заказ и укажите, куда приехать.</p></div>
+      <button class="icon-button" id="checkout-close" type="button" aria-label="Закрыть окно"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="order-summary">
+      <ul class="order-lines" id="checkout-items" aria-label="Состав заказа"></ul>
+      <div class="order-total"><div><strong>Итого</strong><span id="checkout-time"></span></div><strong id="checkout-price"></strong></div>
+    </div>
+    <form id="order-form" class="order-form">
+      <label class="field" for="customer-name">Имя
+        <input id="customer-name" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" required minlength="2" maxlength="70">
+      </label>
+      <label class="field" for="customer-phone">Телефон
+        <span class="phone-field"><span class="phone-guide" aria-hidden="true">+7-(9XX)-XXX-XX-XX</span><input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></span>
+      </label>
+      <label class="field" for="customer-address">Район или адрес
+        <input id="customer-address" name="address" type="text" autocomplete="street-address" placeholder="Например, район ВДНХ" required minlength="2" maxlength="160">
+      </label>
+      <div class="visit-fields">
+        <label class="field" for="visit-date">Дата выезда
+          <input id="visit-date" name="date" type="date" required>
+        </label>
+        <label class="field" for="visit-time">Удобное время
+          <select id="visit-time" name="time" required>
+            <option value="">Выберите</option>
+            <option value="08:00–10:00" data-end="600">08:00–10:00</option>
+            <option value="10:00–12:00" data-end="720">10:00–12:00</option>
+            <option value="12:00–14:00" data-end="840">12:00–14:00</option>
+            <option value="14:00–16:00" data-end="960">14:00–16:00</option>
+            <option value="16:00–18:00" data-end="1080">16:00–18:00</option>
+            <option value="18:00–20:00" data-end="1200">18:00–20:00</option>
+            <option value="20:00–22:00" data-end="1320">20:00–22:00</option>
+          </select>
+        </label>
+      </div>
+      <button class="button button-primary order-submit" type="submit">Отправить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </form>
+  </dialog>
+
+  <dialog class="order-dialog receipt" id="receipt" aria-labelledby="receipt-title">
+    <div class="dialog-head">
+      <div><h2 id="receipt-title">Заявка принята</h2><p>Свяжемся с вами, чтобы подтвердить выезд.</p></div>
+    </div>
+    <p class="receipt-visit" id="receipt-visit"></p>
+    <ul class="order-lines" id="receipt-items" aria-label="Состав заказа"></ul>
+    <div class="order-total"><div><strong>Итого</strong><span id="receipt-time"></span></div><strong id="receipt-price"></strong></div>
+    <form method="dialog"><button class="button button-primary" autofocus>Готово</button></form>
+  </dialog>
+</body>
+</html>
