@@ -1,11 +1,6 @@
 const projects = {
   beauty: {
     name: "FORMA",
-    category: "Салон красоты",
-    image: "forma-hero.webp",
-    alt: "Вечерняя укладка в салоне FORMA",
-    position: "center 20%",
-    summary: "Выберите услуги, проверьте сумму и длительность визита, затем запишитесь на удобное время.",
     goal: "Превратить интерес к услуге в онлайн-запись",
     mechanics: [
       ["Прайс с выбором услуг", "Клиент видит цену и добавляет несколько услуг прямо из прайса."],
@@ -16,11 +11,6 @@ const projects = {
   },
   tattoo: {
     name: "СЛОЙ",
-    category: "Тату-студия",
-    image: "hero.webp",
-    alt: "Татуировка дракона на плече",
-    position: "center",
-    summary: "Отфильтруйте работы по стилю, рассмотрите детали и прикиньте стоимость сеанса у подходящего мастера.",
     goal: "Довести от выбора стиля до заявки мастеру",
     mechanics: [
       ["Фильтры в галерее", "Клиент находит работы в нужном стиле и быстрее решает, подходит ли ему студия."],
@@ -31,11 +21,6 @@ const projects = {
   },
   cleaning: {
     name: "Чистый Дом",
-    category: "Выездная химчистка",
-    image: "sofa.webp",
-    alt: "Угловой диван после выездной химчистки",
-    position: "center",
-    summary: "Сравните мебель до и после чистки, соберите заказ и узнайте его стоимость и длительность.",
     goal: "Показать результат и собрать заказ на выезд",
     mechanics: [
       ["Шторка «До/После»", "Результат чистки виден уже на первом экране. Можно сравнить диван, матрас и ковёр."],
@@ -46,11 +31,6 @@ const projects = {
   },
   ceilings: {
     name: "Линия Света",
-    category: "Натяжные потолки",
-    image: "simulator.webp",
-    alt: "Гостиная с натяжным потолком и несколькими сценариями освещения",
-    position: "center",
-    summary: "Переключите сценарии света, изучите узлы в разрезе и соберите смету по своим размерам.",
     goal: "Объяснить устройство потолка и привести к замеру",
     mechanics: [
       ["Симулятор света", "Переключение сценариев помогает понять, как точечный и контурный свет меняют комнату."],
@@ -99,11 +79,6 @@ const deviceScreen = liveStage.querySelector(".device-screen");
 const frame = document.querySelector("#site-frame");
 const frameWidth = document.querySelector("#frame-width");
 const projectPath = document.querySelector("#project-path");
-const mobileProject = showroom.querySelector(".mobile-project");
-const image = document.querySelector("#project-image");
-const projectCategory = document.querySelector("#project-category");
-const projectName = document.querySelector("#project-name");
-const projectSummary = document.querySelector("#project-summary");
 const openLinks = showroom.querySelectorAll("[data-open-project]");
 const deviceButtons = showroom.querySelectorAll("[data-device]");
 const xraySwitch = showroom.querySelector(".xray-switch");
@@ -139,12 +114,6 @@ function projectLink(path) {
   return location.protocol === "file:" ? `${path}index.html` : path;
 }
 
-function syncFrame() {
-  if (!desktop.matches) return;
-  const path = projectLink(selectedProject.path);
-  if (frame.getAttribute("src") !== path) frame.src = path;
-}
-
 function selectProject(tab) {
   const project = projects[tab.dataset.project];
   if (selectedProject === project) return;
@@ -157,15 +126,11 @@ function selectProject(tab) {
   }
 
   preview.setAttribute("aria-labelledby", tab.id);
+  const path = projectLink(project.path);
   frame.title = `Живой сайт «${project.name}»`;
+  frame.src = path;
   projectPath.textContent = project.path;
-  image.src = `${project.path}assets/${project.image}`;
-  image.alt = project.alt;
-  image.style.setProperty("--photo-position", project.position);
-  projectCategory.textContent = project.category;
-  projectName.textContent = project.name;
-  projectSummary.textContent = project.summary;
-  for (const link of openLinks) link.href = projectLink(project.path);
+  for (const link of openLinks) link.href = path;
 
   xrayLabel.textContent = `${project.index} / ${project.name} · Бизнес-задача`;
   xrayTitle.textContent = project.goal;
@@ -181,7 +146,6 @@ function selectProject(tab) {
     return item;
   }));
   xrayClip.scrollTop = 0;
-  syncFrame();
 }
 
 function chooseDevice(device) {
@@ -273,7 +237,6 @@ xraySwitch.addEventListener("click", () => {
   xraySwitch.setAttribute("aria-checked", String(showAnalysis));
   xrayPanel.inert = !showAnalysis;
   liveStage.inert = showAnalysis;
-  mobileProject.inert = showAnalysis;
   if (showAnalysis) xrayClip.scrollTop = 0;
 });
 
@@ -343,19 +306,18 @@ menu.addEventListener("keydown", event => {
   menu.querySelector("summary").focus();
 });
 
-function updateViewport() {
+function updateTabOrientation() {
   tabList.setAttribute("aria-orientation", desktop.matches ? "vertical" : "horizontal");
-  syncFrame();
 }
 
 selectProject(tabs[0]);
 showroom.classList.add("is-ready");
-updateViewport();
-desktop.addEventListener("change", updateViewport);
+updateTabOrientation();
+desktop.addEventListener("change", updateTabOrientation);
 
 new ResizeObserver(([entry]) => {
   const { width, height } = entry.contentRect;
-  if (!width || !height || showroom.dataset.deviceView === "phone") return;
+  if (!desktop.matches || !width || !height || showroom.dataset.deviceView === "phone") return;
   // Сохраняем десктопную вёрстку всех проектов при узком окне шоурума.
   const desktopWidth = Math.max(1040, width);
   const scale = width / desktopWidth;
