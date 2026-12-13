@@ -34,6 +34,58 @@ function updateHeader() {
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
+const reviewTrack = document.querySelector('#review-carousel');
+const reviewCards = Array.from(reviewTrack.querySelectorAll('.review'));
+const reviewDots = document.querySelector('.review-dots');
+const mobileReviews = window.matchMedia('(max-width: 768px)');
+
+function horizontalCenter(element) {
+  const bounds = element.getBoundingClientRect();
+  return bounds.left + bounds.width / 2;
+}
+
+const reviewButtons = reviewCards.map((card, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'review-dot';
+  button.setAttribute('aria-label', `Отзыв ${index + 1} из ${reviewCards.length}`);
+  button.setAttribute('aria-controls', reviewTrack.id);
+  button.addEventListener('click', () => {
+    const offset = horizontalCenter(card) - horizontalCenter(reviewTrack);
+    reviewTrack.scrollTo({ left: reviewTrack.scrollLeft + offset });
+  });
+  return button;
+});
+reviewDots.append(...reviewButtons);
+
+function updateReviewDots() {
+  if (!mobileReviews.matches) return;
+
+  const center = horizontalCenter(reviewTrack);
+  let activeIndex = 0;
+  let nearest = Infinity;
+  reviewCards.forEach((card, index) => {
+    const distance = Math.abs(horizontalCenter(card) - center);
+    if (distance < nearest) {
+      activeIndex = index;
+      nearest = distance;
+    }
+  });
+
+  reviewButtons.forEach((button, index) => {
+    const current = index === activeIndex;
+    if (button.hasAttribute('aria-current') !== current) {
+      if (current) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    }
+  });
+}
+
+reviewTrack.addEventListener('scroll', updateReviewDots, { passive: true });
+mobileReviews.addEventListener('change', updateReviewDots);
+new ResizeObserver(updateReviewDots).observe(reviewTrack);
+updateReviewDots();
+
 function bindTabs(list, panel, display) {
   const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
   const vertical = list.getAttribute('aria-orientation') === 'vertical';

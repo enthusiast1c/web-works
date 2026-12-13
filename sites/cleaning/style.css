@@ -280,6 +280,7 @@ button:disabled { cursor: default; }
 .platform-yandex { background: #f9e6df; color: #a0382b; }
 .review-service { margin: 6px 0 8px; color: #2f614d; font-size: 12px; font-weight: 700; }
 .review blockquote { padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-wrap: pretty; }
+.review-dots { display: none; }
 
 .contacts { margin-top: clamp(46px, 6.4vw, 86px); padding: 18px 0 0; background: radial-gradient(ellipse at 16% 0%, rgb(67 124 96 / 38%), transparent 67%), var(--dark); color: #fff; }
 .contacts :focus-visible { outline-color: var(--lime); }
@@ -451,6 +452,57 @@ body.has-cart .contacts { padding-bottom: calc(79px + env(safe-area-inset-bottom
   .guide { padding: 30px; gap: 37px; }
   .guide-card { padding: 22px; }
   .assurance-grid article, .review { padding: 18px; }
+}
+
+@media (max-width: 768px) {
+  .review-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 0;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .review-track::-webkit-scrollbar { display: none; }
+  .review { flex: 0 0 84%; scroll-snap-align: center; }
+  .review:first-child { margin-inline-start: 8%; }
+  .review:last-child { margin-inline-end: 8%; }
+  .review-price { white-space: nowrap; }
+
+  .review-dots:not(:empty) { display: flex; justify-content: center; margin-top: 4px; }
+  .review-dot {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+  }
+  .review-dot::before { width: 7px; height: 7px; border-radius: 50%; background: #8ca598; content: ""; }
+  .review-dot[aria-current="true"]::before { background: var(--green); scale: 1.35; }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .contact {
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .contact a.contact-value { font-size: clamp(22px, 5vw, 28px); }
+  .contact-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .contact-links a { justify-content: center; font-size: 12px; }
+  .copyright { margin-top: 18px; padding-block: 15px; border-top-color: rgba(255, 255, 255, 0.18); }
 }
 
 @media (hover: hover) {
