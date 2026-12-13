@@ -87,7 +87,7 @@ const xrayClip = xrayPanel.querySelector(".xray-clip");
 const xrayLabel = document.querySelector("#xray-label");
 const xrayTitle = document.querySelector("#xray-title");
 const xrayMechanics = document.querySelector("#xray-mechanics");
-const desktop = matchMedia("(min-width: 960px)");
+const desktop = matchMedia("(width > 960px)");
 const contactHint = document.querySelector("#contact-hint");
 const contactSelection = document.querySelector("#contact-selection");
 const pricingGrid = document.querySelector("#pricing-grid");
@@ -184,6 +184,10 @@ function updatePricingLayout() {
   schedulePricingDots();
 }
 
+function updatePreviewInteractivity() {
+  liveStage.inert = !desktop.matches || showroom.hasAttribute("data-xray");
+}
+
 tabList.setAttribute("role", "tablist");
 tabList.setAttribute("aria-label", "Проекты");
 preview.setAttribute("role", "tabpanel");
@@ -236,7 +240,7 @@ xraySwitch.addEventListener("click", () => {
   showroom.toggleAttribute("data-xray", showAnalysis);
   xraySwitch.setAttribute("aria-checked", String(showAnalysis));
   xrayPanel.inert = !showAnalysis;
-  liveStage.inert = showAnalysis;
+  updatePreviewInteractivity();
   if (showAnalysis) xrayClip.scrollTop = 0;
 });
 
@@ -306,14 +310,18 @@ menu.addEventListener("keydown", event => {
   menu.querySelector("summary").focus();
 });
 
-function updateTabOrientation() {
+function updateShowroomLayout() {
   tabList.setAttribute("aria-orientation", desktop.matches ? "vertical" : "horizontal");
+  updatePreviewInteractivity();
 }
 
 selectProject(tabs[0]);
 showroom.classList.add("is-ready");
-updateTabOrientation();
-desktop.addEventListener("change", updateTabOrientation);
+updateShowroomLayout();
+desktop.addEventListener("change", () => {
+  updateShowroomLayout();
+  if (!desktop.matches) frame.src = projectLink(selectedProject.path);
+});
 
 new ResizeObserver(([entry]) => {
   const { width, height } = entry.contentRect;
@@ -343,7 +351,7 @@ const themeColor = document.querySelector('meta[name="theme-color"]');
 const gridStep = 32;
 const gridStart = gridStep / 2;
 const glowRadius = 132;
-const pointerMotion = matchMedia("(min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+const pointerMotion = matchMedia("(width > 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 const point = { x: 0, y: 0, strength: 0 };
 let target = null;
 let width = 0;
