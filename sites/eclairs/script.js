@@ -2,77 +2,115 @@
 
 const DESSERTS = [
   {
-    id: "pistachio", name: "Фисташка–малина", kind: "Эклер", weight: 85, price: 330, image: "",
-    tags: ["Ягодный", "Фисташка"], filters: ["berry", "hit"],
-    art: ["eclair", "#e7e8cd", "#b8c17a", "#758244", "#aa3b59", "berry"],
-    layers: [["Фисташковая глазурь", "#919d57"], ["Фисташковый крем", "#b9c282"], ["Малиновое конфи", "#ad3d5f"], ["Заварное тесто", "#c48d52"]]
+    id: "strawberry", name: "Эклер Клубничный", price: 299, image: "",
+    tags: ["Ягодный", "Хит"], filters: ["fruit", "hit"],
+    art: ["#f3dfe4", "#ed9eaa", "#bd5c73", "#a13251", "berry"],
+    layers: [["Дольки клубники", "#b74763"], ["Клубничный крем", "#e7a1ad"]]
   },
   {
-    id: "caramel", name: "Солёная карамель", kind: "Эклер", weight: 80, price: 270, image: "",
-    tags: ["Карамель", "Морская соль"], filters: ["nut-free", "hit"],
-    art: ["eclair", "#f0e2cc", "#deaa6e", "#a36034", "#ffedc8", "drizzle"],
-    layers: [["Карамельная глазурь", "#a86337"], ["Сливочный крем", "#f1dfbd"], ["Солёная карамель", "#cc8748"], ["Заварное тесто", "#c48d52"]]
+    id: "chocolate", name: "Эклер Шоколадный", price: 249, image: "",
+    tags: ["Шоколадный", "Классика"], filters: ["chocolate", "classic"],
+    art: ["#eadbd1", "#945e49", "#4d2b24", "#ce997f", "shards"],
+    layers: [["Шоколадная глазурь", "#64362f"], ["Шоколадный ганаш", "#996552"]]
   },
   {
-    id: "chocolate", name: "Бельгийский шоколад", kind: "Эклер", weight: 90, price: 310, image: "",
-    tags: ["Тёмный шоколад", "Какао"], filters: ["chocolate", "nut-free", "hit"],
-    art: ["eclair", "#eadbd1", "#945e49", "#4d2b24", "#ce997f", "shards"],
-    layers: [["Шоколадная глазурь", "#64362f"], ["Шоколадный крем", "#a06a56"], ["Ганаш из тёмного шоколада", "#4d2b24"], ["Заварное тесто", "#c48d52"]]
+    id: "berry", name: "Эклер Ягодный", price: 249, image: "",
+    tags: ["Ягодный", "С кислинкой"], filters: ["fruit"],
+    art: ["#eee1ec", "#b784ab", "#683b68", "#532a51", "berry"],
+    layers: [["Ягодная глазурь", "#883c66"], ["Сливочный крем", "#e3c2b9"], ["Ягодная начинка", "#a44373"]]
   },
   {
-    id: "passion-fruit", name: "Манго–маракуйя", kind: "Эклер", weight: 85, price: 300, image: "",
-    tags: ["Тропические фрукты", "Кислинка"], filters: ["nut-free"],
-    art: ["eclair", "#f7e7c5", "#ffd77e", "#e99b3a", "#8c5130", "seeds"],
-    layers: [["Глазурь манго", "#f4b740"], ["Крем с манго", "#f8d886"], ["Курд из маракуйи", "#e7983d"], ["Заварное тесто", "#c48d52"]]
+    id: "aperol", name: "Эклер Апероль Шприц", price: 299, image: "",
+    tags: ["Авторский", "Необычный"], filters: ["signature", "fruit"],
+    art: ["#f7e3cf", "#fac184", "#de7d42", "#bd4f32", "spark"],
+    layers: [["Апельсиновый ганаш", "#e19256"], ["Заварной крем с апельсином", "#f0bf7a"], ["Желе с шампанским", "#e9c997"]]
   },
   {
-    id: "vanilla", name: "Ваниль–клубника", kind: "Эклер", weight: 85, price: 290, image: "",
-    tags: ["Ягодный", "Ваниль"], filters: ["berry", "nut-free", "hit"],
-    art: ["eclair", "#f4e0df", "#f6d5bd", "#eaae9e", "#c65365", "berry"],
-    layers: [["Ванильная глазурь", "#e9cfae"], ["Крем с ванилью", "#f5e8ce"], ["Клубничное конфи", "#ca596e"], ["Заварное тесто", "#c48d52"]]
+    id: "pear-dorblu", name: "Эклер Груша сыр Дорблю", price: 299, image: "",
+    tags: ["Авторский", "Необычный", "Хит"], filters: ["signature", "hit"],
+    art: ["#e8ebd9", "#c5ce94", "#909962", "#546843", "leaf"],
+    layers: [["Сливочный мусс", "#eee1cb"], ["Ганаш пломбир", "#d9c99e"], ["Грушевая начинка с сыром Дорблю", "#a9af72"]]
   },
   {
-    id: "coffee", name: "Кофе–бейлиз", kind: "Эклер", weight: 85, price: 320, image: "",
-    tags: ["Кофе", "Сливочный ликёр"], filters: ["chocolate", "nut-free"],
-    art: ["eclair", "#eee1d5", "#cfa080", "#925c48", "#513525", "shards"],
-    layers: [["Глазурь с молочным шоколадом", "#9d6954"], ["Кофейный крем", "#c6987e"], ["Ганаш со сливочным ликёром", "#e4c4a0"], ["Заварное тесто", "#c48d52"]]
+    id: "snickers", name: "Эклер Сникерс", price: 249, image: "",
+    tags: ["Шоколадный", "С орехами", "Хит"], filters: ["chocolate", "hit"],
+    art: ["#f0e2d3", "#9d6951", "#5a382f", "#e5b577", "shards"],
+    layers: [["Шоколадная глазурь", "#674134"], ["Карамелизированный арахис", "#d5a26d"], ["Карамельный крем", "#c48d59"]]
   },
   {
-    id: "apple", name: "Спелое яблоко", kind: "Корпусный десерт", weight: 105, price: 350, image: "",
-    tags: ["Яблоко", "Корица"], filters: ["nut-free"],
-    art: ["apple", "#e5e9d8", "#c4cc87", "#7d984e", "#58683a", "leaf"],
-    layers: [["Шоколадный велюр", "#8c9b57"], ["Ванильный мусс", "#efe2ba"], ["Яблочное компоте с корицей", "#bdac62"], ["Бисквит", "#c4915d"]]
+    id: "lemon", name: "Эклер Лимонный", price: 249, image: "",
+    tags: ["С кислинкой", "Освежающий"], filters: ["fruit"],
+    art: ["#f6efd2", "#fff1a8", "#dbbd69", "#fff9e4", "drizzle"],
+    layers: [["Меренга и лимонная цедра", "#f1e2bd"], ["Ганаш пломбир", "#eddbb0"], ["Лимонный курд", "#dcb958"]]
   },
   {
-    id: "mango", name: "Манго", kind: "Корпусный десерт", weight: 110, price: 360, image: "",
-    tags: ["Манго", "Маракуйя"], filters: ["nut-free", "hit"],
-    art: ["mango", "#f6e5c4", "#ffcf63", "#d8752e", "#628048", "leaf"],
-    layers: [["Шоколадный велюр", "#ebac41"], ["Мусс из манго", "#f7d67d"], ["Конфи манго–маракуйя", "#eb9e33"], ["Ванильный бисквит", "#cc995e"]]
+    id: "caramel", name: "Эклер Карамельный", price: 249, image: "",
+    tags: ["Классика", "Хит"], filters: ["classic", "chocolate", "hit"],
+    art: ["#f0e2cc", "#deaa6e", "#a36034", "#ffedc8", "drizzle"],
+    layers: [["Карамельная глазурь", "#a86337"], ["Заварной карамельный крем", "#d8a36f"], ["Мягкая карамель и хрустящая крошка", "#c1874b"]]
   },
   {
-    id: "heart", name: "Сердце малина–личи", kind: "Корпусный десерт", weight: 115, price: 390, image: "",
-    tags: ["Ягодный", "Личи"], filters: ["berry", "nut-free", "hit"],
-    art: ["heart", "#f3dfe4", "#e17b92", "#a53254", "#ffd8d5", "spark"],
-    layers: [["Малиновый велюр", "#b63c63"], ["Мусс из личи", "#f5dbc9"], ["Малиновое конфи", "#a92e53"], ["Бисквит", "#d5a077"]]
+    id: "coffee-halva", name: "Эклер Кофе-халва", price: 249, image: "",
+    tags: ["Авторский", "С орехами"], filters: ["signature"],
+    art: ["#eee1d5", "#cfa080", "#925c48", "#eed0a6", "shards"],
+    layers: [["Крошка халвы", "#c39a68"], ["Кофейный крем с халвой", "#ad7958"]]
   },
   {
-    id: "bean", name: "Кофейное зерно", kind: "Корпусный десерт", weight: 100, price: 370, image: "",
-    tags: ["Эспрессо", "Шоколад"], filters: ["chocolate", "nut-free"],
-    art: ["bean", "#eadcd5", "#ab765b", "#593429", "#4e2b23", "spark"],
-    layers: [["Шоколадный корпус", "#684034"], ["Мусс из эспрессо", "#bc8d6a"], ["Шоколадный ганаш", "#754a3a"], ["Бисквит с какао", "#9f735d"]]
+    id: "honey", name: "Эклер Медовый", price: 249, image: "",
+    tags: ["Классика"], filters: ["classic"],
+    art: ["#f3e5c9", "#ecc78b", "#bb8544", "#fff3d4", "spark"],
+    layers: [["Меренга и медовая крошка", "#e1bc84"], ["Ванильный заварной крем", "#ead2a3"], ["Медовый бисквит", "#bc844b"]]
   },
   {
-    id: "vanilla-cream", name: "Бурбонская ваниль", kind: "Эклер", weight: 80, price: 240, image: "",
-    tags: ["Ваниль", "Сливки"], filters: ["nut-free"],
-    art: ["eclair", "#f2e7d6", "#fff4d8", "#ddbe8a", "#80603f", "seeds"],
-    layers: [["Ванильная глазурь", "#e0c495"], ["Крем с бурбонской ванилью", "#f1dfb6"], ["Заварное тесто", "#c48d52"]]
+    id: "vanilla", name: "Эклер Ванильный", price: 249, image: "",
+    tags: ["Классика", "Без орехов"], filters: ["classic"],
+    art: ["#f2e7d6", "#fff4d8", "#ddbe8a", "#80603f", "seeds"],
+    layers: [["Глазурь и шоколадный декор", "#b59670"], ["Ванильный заварной крем", "#f1dfb6"]]
   },
   {
-    id: "blackcurrant", name: "Чёрная смородина", kind: "Корпусный десерт", weight: 105, price: 380, image: "",
-    tags: ["Ягодный", "Миндаль"], filters: ["berry"],
-    art: ["dome", "#eee1ec", "#b784ab", "#683b68", "#532a51", "berry"],
-    layers: [["Шоколадный велюр", "#8b5a85"], ["Мусс из смородины", "#c995b8"], ["Смородиновое конфи", "#743b6c"], ["Миндальный бисквит", "#cea175"]]
+    id: "coconut-lime", name: "Эклер Кокос-лайм", price: 249, image: "",
+    tags: ["Авторский", "Освежающий"], filters: ["signature", "fruit"],
+    art: ["#e6ecdb", "#f5f2d6", "#b4bf86", "#fffbed", "seeds"],
+    layers: [["Кокосовый ганаш и стружка", "#e4d8b5"], ["Заварной крем с кокосом и лаймом", "#bdc784"]]
+  },
+  {
+    id: "butter", name: "Эклер Масляный", price: 259, image: "",
+    tags: ["Классика"], filters: ["classic"],
+    art: ["#f5edda", "#f7e2bb", "#d7b275", "#fffbef", "drizzle"],
+    layers: [["Сливочный декор", "#e7c68b"], ["Масляный крем шарлотт", "#f1dbad"]]
+  },
+  {
+    id: "exotic", name: "Эклер Экзотик", price: 249, image: "",
+    tags: ["Фруктовый", "С кислинкой"], filters: [],
+    art: ["#f8e6c6", "#ffd77e", "#e99b3a", "#fff0cb", "seeds"],
+    layers: [["Фруктовая глазурь и кокосовая стружка", "#ebab55"], ["Заварной фруктовый крем", "#f1cc7b"], ["Ганаш пломбир", "#e5d7b2"]]
   }
+];
+
+const DRINKS = {
+  coffee: [
+    { name: "Эспрессо", sizes: [[30, 170]] },
+    { name: "Американо", sizes: [[200, 200], [300, 200]] },
+    { name: "Капучино", sizes: [[200, 220], [300, 250]] },
+    { name: "Флэт уайт", sizes: [[200, 250]] },
+    { name: "Латте", sizes: [[300, 230], [400, 270]] },
+    { name: "Раф классический", sizes: [[300, 269], [400, 289]] },
+    { name: "Раф", variants: ["Раф лавандовый", "Раф медовый", "Раф арахисовый"], sizes: [[300, 279], [400, 299]] },
+    { name: "Латте с добавками", variants: ["Латте карамельный", "Латте баунти"], sizes: [[300, 279], [400, 299]] },
+    { name: "Латте банановый с корицей", sizes: [[300, 329]] }
+  ],
+  tea: [
+    { name: "Листовой чай", variants: ["Чай молочный улун", "Чай чёрный «Белый храм»", "Чай травяной"], sizes: [[300, 200]] },
+    { name: "Фруктовый чай", variants: ["Чай облепиха-маракуйя", "Чай лимон-имбирь"], sizes: [[300, 219], [400, 239]] },
+    { name: "Какао с маршмеллоу", sizes: [[300, 249]] },
+    { name: "Матча зелёная", sizes: [[300, 290]] },
+    { name: "Горячий шоколад", sizes: [[300, 349]] }
+  ]
+};
+
+const DRINK_EXTRAS = [
+  { id: "milk", name: "Альтернативное молоко", price: 50 },
+  { id: "syrup", name: "Дополнительный сироп", price: 50 }
 ];
 
 const BOX_FORMATS = {
@@ -104,8 +142,8 @@ const BRANCHES = [
 ];
 
 const FILTERS = [
-  ["all", "Все"], ["eclair", "Эклеры"], ["mousse", "Корпусные десерты"],
-  ["berry", "Ягодные"], ["chocolate", "Шоколадные"], ["nut-free", "Без орехов"], ["hit", "Хиты"]
+  ["all", "Все"], ["hit", "Хиты"], ["classic", "Классика"], ["signature", "Авторские"],
+  ["fruit", "Ягодные и цитрус"], ["chocolate", "Шоколад и карамель"]
 ];
 
 const BRAND = "Эклерная Елены Токаревой";
@@ -116,6 +154,7 @@ const BAKERY_HOURS = { open: "09:00", close: "20:30" };
 const state = {
   size: 6,
   items: [],
+  drinks: [],
   ribbon: 0,
   filter: "all",
   corporateSize: 6,
@@ -133,15 +172,6 @@ const setPressed = (container, value) => {
   });
 };
 
-const SHAPES = {
-  eclair: "M47 64C47 46 61 39 82 39h76c24 0 41 8 41 25s-16 26-40 26H84c-23 0-37-9-37-26Z",
-  apple: "M123 39c22-14 54-3 52 24-2 23-19 41-35 42-7 0-12-4-17-4s-11 5-18 4c-20-2-34-22-34-43 0-26 30-38 52-23Z",
-  mango: "M153 28c21 4 33 23 25 39-12 25-41 41-68 37-21-3-31-16-26-33 6-24 44-50 69-43Z",
-  heart: "M120 43c22-28 63-14 60 14-2 23-39 39-60 51-20-11-58-29-60-52-3-27 38-42 60-13Z",
-  bean: "M159 32c25 15 18 42-4 58-26 19-64 18-77-4-11-18 5-38 24-50 18-11 41-14 57-4Z",
-  dome: "M72 79c3-29 21-49 48-49s46 20 48 49c2 18-21 25-48 25S70 97 72 79Z"
-};
-
 const DECORATIONS = {
   berry: "M104 57c-1-7 8-11 12-6 7-1 10 5 7 11 1 4-6 7-9 5-6 2-12-4-10-10Zm29 3c-1-5 5-8 9-5 5-1 8 5 5 8 1 4-4 6-7 4-4 2-8-3-7-7Z",
   drizzle: "M72 63c8-11 17-11 25-2s17 9 25 0 17-9 25 0 17 9 25 0",
@@ -152,20 +182,17 @@ const DECORATIONS = {
 };
 
 function dessertArt(dessert, instance, mini = false) {
-  const [shape, , light, dark, accent, decoration] = dessert.art;
+  const [, light, dark, accent, decoration] = dessert.art;
   const gradient = `glaze-${instance}`;
-  const pastry = shape === "eclair"
-    ? `<path d="M37 73c0-20 17-30 47-30h74c30 0 47 10 47 30S186 99 158 99H84c-28 0-47-6-47-26Z" fill="#be7941" stroke="#985e32" stroke-width="1.5"/><path d="M46 81c17 10 35 12 53 11h49c20 0 33-4 45-12" fill="none" stroke="#f0b575" stroke-width="3" stroke-linecap="round"/>`
-    : "";
-  const beanLine = shape === "bean" ? `<path d="M98 87c29-2 21-31 50-42" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>` : "";
-  const appleStem = shape === "apple" ? '<path d="M122 46c1-8-2-14-6-19" fill="none" stroke="#734c34" stroke-width="4" stroke-linecap="round"/>' : "";
   const visual = `<svg viewBox="0 0 240 130" aria-hidden="true">
     <defs><linearGradient id="${gradient}" x2=".28" y2="1"><stop stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>
-    <ellipse cx="121" cy="104" rx="${shape === "eclair" ? 77 : 49}" ry="8" fill="#573221" opacity=".14"/>
-    <g ${shape === "eclair" ? 'transform="rotate(-8 120 67)"' : ""}>
-      ${pastry}<path d="${SHAPES[shape]}" fill="url(#${gradient})" stroke="${dark}" stroke-width="1.5"/>
-      <path d="${shape === "eclair" ? "M61 58c7-8 16-10 34-10h55" : "M91 59c3-9 13-15 25-17"}" fill="none" stroke="#fff9e6" stroke-width="3" stroke-linecap="round" opacity=".42"/>
-      ${beanLine}${appleStem}<path d="${DECORATIONS[decoration]}" ${decoration === "drizzle" ? `fill="none" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"` : `fill="${accent}"`}/>
+    <ellipse cx="121" cy="104" rx="77" ry="8" fill="#573221" opacity=".14"/>
+    <g transform="rotate(-8 120 67)">
+      <path d="M37 73c0-20 17-30 47-30h74c30 0 47 10 47 30S186 99 158 99H84c-28 0-47-6-47-26Z" fill="#be7941" stroke="#985e32" stroke-width="1.5"/>
+      <path d="M46 81c17 10 35 12 53 11h49c20 0 33-4 45-12" fill="none" stroke="#f0b575" stroke-width="3" stroke-linecap="round"/>
+      <path d="M47 64c0-18 14-25 35-25h76c24 0 41 8 41 25s-16 26-40 26H84c-23 0-37-9-37-26Z" fill="url(#${gradient})" stroke="${dark}" stroke-width="1.5"/>
+      <path d="M61 58c7-8 16-10 34-10h55" fill="none" stroke="#fff9e6" stroke-width="3" stroke-linecap="round" opacity=".42"/>
+      <path d="${DECORATIONS[decoration]}" ${decoration === "drizzle" ? `fill="none" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"` : `fill="${accent}"`}/>
     </g></svg>`;
 
   if (!dessert.image) return visual;
@@ -187,14 +214,13 @@ document.addEventListener("error", (event) => {
 
 function renderCatalog() {
   $("dessert-grid").innerHTML = DESSERTS.map((dessert) => {
-    const type = dessert.kind === "Эклер" ? "eclair" : "mousse";
     const hit = dessert.filters.includes("hit") ? '<span class="hit-label">Хит</span>' : "";
-    const tags = dessert.tags.map((tag) => `<li>${tag}</li>`).join("");
-    const layers = dessert.layers.map(([name, color]) => `<li style="--layer-color:${color}">${name}</li>`).join("");
-    return `<article class="dessert-card" data-filters="${[type, ...dessert.filters].join(" ")}">
-      <div class="dessert-visual" style="--visual:${dessert.art[1]}">${hit}${dessertArt(dessert, `card-${dessert.id}`)}</div>
+    const tags = dessert.tags.filter((tag) => tag !== "Хит").map((tag) => `<li>${tag}</li>`).join("");
+    const layers = [...dessert.layers, ["Заварное тесто", "#c48d52"]]
+      .map(([name, color]) => `<li style="--layer-color:${color}">${name}</li>`).join("");
+    return `<article class="dessert-card" data-filters="${dessert.filters.join(" ")}">
+      <div class="dessert-visual" style="--visual:${dessert.art[0]}">${hit}${dessertArt(dessert, `card-${dessert.id}`)}</div>
       <div class="dessert-content">
-        <p class="dessert-type">${dessert.kind} · ${dessert.weight} г</p>
         <h4>${dessert.name}</h4>
         <ul class="dessert-tags" aria-label="Вкус">${tags}</ul>
         <div class="dessert-action">
@@ -221,6 +247,135 @@ function renderControls() {
     `<button type="button" class="ribbon-choice" data-value="${index}" title="${name}" aria-label="${name}" style="--swatch:${color};--swatch-ink:${ink}">${icon("check")}</button>`).join("");
 }
 
+function renderDrinkMenu() {
+  for (const [group, drinks] of Object.entries(DRINKS)) {
+    $(`drink-${group}`).innerHTML = drinks.map(({ name, sizes, variants }, index) => {
+      const flavor = variants ? `<label>Вкус<select name="flavor">${variants.map((variant) => `<option>${variant}</option>`).join("")}</select></label>` : "";
+      const volume = sizes.length > 1 ? `<label>Объём<select name="size">${sizes.map(([ml, amount], size) =>
+        `<option value="${size}">${ml} мл · ${price(amount)}</option>`).join("")}</select></label>` : "";
+      const extras = DRINK_EXTRAS.map((extra) =>
+        `<label><input type="checkbox" name="extra" value="${extra.id}"><span>${extra.name} (+${price(extra.price)})</span></label>`).join("");
+      const minPrice = sizes[0][1];
+      const priceLabel = sizes.some(([, amount]) => amount !== minPrice) ? `от ${price(minPrice)}` : price(minPrice);
+      const variantLabel = variants?.map((variant) => variant.replace(/^(Раф|Латте|Чай) /, "")).join(" · ");
+
+      return `<details class="drink-option" name="drink-options">
+        <summary>
+          <span><strong>${name}</strong><small>${variantLabel ? `${variantLabel} · ` : ""}${sizes.map(([ml]) => ml).join(" / ")} мл</small></span>
+          <span class="drink-base-price">${priceLabel}</span>${icon("chevron")}
+        </summary>
+        <form class="drink-form" data-group="${group}" data-drink="${index}">
+          ${flavor}${volume}
+          <fieldset class="drink-extras"><legend class="field-label">Добавки</legend>${extras}</fieldset>
+          <div class="drink-add">
+            <output class="drink-price" aria-label="Стоимость напитка">${price(minPrice)}</output>
+            <button type="submit" class="button button-primary">${icon("plus")} Добавить к заказу</button>
+          </div>
+          <p class="drink-feedback" role="status"></p>
+        </form>
+      </details>`;
+    }).join("");
+  }
+}
+
+function chosenDrink(form) {
+  const { name, sizes } = DRINKS[form.dataset.group][Number(form.dataset.drink)];
+  const data = new FormData(form);
+  const [volume, basePrice] = sizes[Number(data.get("size"))];
+  const selectedExtras = data.getAll("extra");
+  const extras = DRINK_EXTRAS.filter((extra) => selectedExtras.includes(extra.id));
+  const unitPrice = extras.reduce((total, extra) => total + extra.price, basePrice);
+  return {
+    name: data.get("flavor") || name,
+    volume,
+    extras: extras.map((extra) => extra.name.toLowerCase()).join(", "),
+    unitPrice
+  };
+}
+
+function drinksSubtotal() {
+  return state.drinks.reduce((sum, { unitPrice, quantity }) => sum + unitPrice * quantity, 0);
+}
+
+function drinkLabel({ name, volume, extras }) {
+  return `${name}, ${volume} мл${extras ? ` · ${extras}` : ""}`;
+}
+
+function updateDrinkCart() {
+  const cart = $("drink-cart-items");
+  const empty = state.drinks.length === 0;
+  cart.hidden = empty;
+  $("drinks-empty").hidden = !empty;
+  $("drinks-subtotal").hidden = empty;
+  cart.innerHTML = state.drinks.map((drink, index) => `<li>
+    <div><strong>${drink.name}</strong><small>${drink.volume} мл × ${drink.quantity}${drink.extras ? ` · ${drink.extras}` : ""}</small></div>
+    <span>${price(drink.unitPrice * drink.quantity)}</span>
+    <button type="button" class="drink-remove" data-remove-drink="${index}" aria-label="Убрать одну порцию: ${drinkLabel(drink)}">${icon("close")}</button>
+  </li>`).join("");
+  $("drinks-total").textContent = price(drinksSubtotal());
+  updateBoxTotals();
+  updateOrderSummary();
+}
+
+function wireDrinks() {
+  const tabs = [...$("drink-tabs").querySelectorAll('[role="tab"]')];
+
+  function activateTab(active) {
+    tabs.forEach((tab) => {
+      const selected = tab === active;
+      tab.tabIndex = selected ? 0 : -1;
+      tab.setAttribute("aria-selected", String(selected));
+      $(tab.getAttribute("aria-controls")).hidden = !selected;
+    });
+  }
+
+  $("drink-tabs").addEventListener("click", (event) => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) activateTab(tab);
+  });
+  $("drink-tabs").addEventListener("keydown", (event) => {
+    const current = tabs.indexOf(event.target);
+    if (current === -1) return;
+    const next = { ArrowLeft: tabs[1 - current], ArrowRight: tabs[1 - current], Home: tabs[0], End: tabs.at(-1) }[event.key];
+    if (!next) return;
+    event.preventDefault();
+    activateTab(next);
+    next.focus();
+  });
+
+  $("drinks-menu").addEventListener("input", (event) => {
+    const form = event.target.closest(".drink-form");
+    if (!form) return;
+    form.querySelector(".drink-price").value = price(chosenDrink(form).unitPrice);
+    form.querySelector(".drink-feedback").textContent = "";
+  });
+
+  $("drinks-menu").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const drink = chosenDrink(form);
+    const existing = state.drinks.find((item) =>
+      item.name === drink.name && item.volume === drink.volume && item.extras === drink.extras);
+    if (existing) existing.quantity += 1;
+    else state.drinks.push({ ...drink, quantity: 1 });
+    updateDrinkCart();
+    form.querySelector(".drink-feedback").textContent = `Добавлено: ${drinkLabel(drink)}.`;
+  });
+
+  $("drink-cart-items").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-remove-drink]");
+    if (!button) return;
+    const index = Number(button.dataset.removeDrink);
+    const drink = state.drinks[index];
+    drink.quantity -= 1;
+    if (!drink.quantity) state.drinks.splice(index, 1);
+    updateDrinkCart();
+    const next = $("drink-cart-items").querySelectorAll("[data-remove-drink]")[Math.min(index, state.drinks.length - 1)];
+    (next || $("drinks-cart-title")).focus();
+    $("drink-status").textContent = `Убрана одна порция: ${drinkLabel(drink)}. Напитки всего: ${price(drinksSubtotal())}.`;
+  });
+}
+
 function mapUrl(service, address = BRAND) {
   const query = encodeURIComponent(address === BRAND ? BRAND : `Барнаул, ${address}`);
   return service === "2gis" ? `https://2gis.ru/barnaul/search/${query}` : `https://yandex.ru/maps/197/barnaul/?text=${query}`;
@@ -235,8 +390,8 @@ function renderBranches() {
         <span><strong>${name}</strong><small>${detail}</small></span>
       </label>
       ${address ? `<div class="branch-maps">
-        <a href="${mapUrl("2gis", address)}" target="_blank" rel="noopener">2ГИС ${icon("link")}</a>
-        <a href="${mapUrl("yandex", address)}" target="_blank" rel="noopener">Яндекс Карты ${icon("link")}</a>
+        <a href="${mapUrl("2gis", address)}" target="_blank" rel="noopener noreferrer">2ГИС ${icon("link")}</a>
+        <a href="${mapUrl("yandex", address)}" target="_blank" rel="noopener noreferrer">Яндекс Карты ${icon("link")}</a>
       </div>` : ""}
     </div>`).join("");
   document.querySelectorAll("[data-map]").forEach((link) => { link.href = mapUrl(link.dataset.map); });
@@ -270,18 +425,28 @@ function boxFeedback(message = "") {
   $("box-feedback").textContent = message;
 }
 
+function updateBoxTotals() {
+  const { total, savings } = giftQuote();
+  const drinks = drinksSubtotal();
+  $("box-total").textContent = price(total + drinks);
+  $("mobile-total").textContent = price(total + drinks);
+  $("box-savings").hidden = !savings;
+  $("box-savings").textContent = savings ? `Скидка ${price(savings)}` : "";
+  $("box-drinks").hidden = !drinks;
+  $("box-drinks").textContent = drinks ? `Напитки: ${price(drinks)}` : "";
+}
+
 function updateBox() {
   const { columns } = BOX_FORMATS[state.size];
-  const { total, savings } = giftQuote();
   const count = state.items.length;
   const slots = $("box-slots");
   slots.style.setProperty("--columns", columns);
   slots.innerHTML = Array.from({ length: state.size }, (_, index) => {
     const dessert = state.items[index];
     if (!dessert) return `<li class="slot"><span class="sr-only">Свободная ячейка</span>${icon("plus")}</li>`;
-    return `<li class="slot filled" style="--visual:${dessert.art[1]}">
+    return `<li class="slot filled" style="--visual:${dessert.art[0]}">
       <span class="slot-art">${dessertArt(dessert, `slot-${index}`, true)}</span>
-      <span class="slot-name" title="${dessert.name}">${dessert.name}</span>
+      <span class="slot-name" title="${dessert.name}">${dessert.name.replace(/^Эклер /, "")}</span>
       <button type="button" class="remove-dessert" data-remove="${index}" aria-label="Убрать: ${dessert.name}">${icon("close")}</button>
     </li>`;
   }).join("");
@@ -289,10 +454,7 @@ function updateBox() {
   $("header-count").textContent = count;
   $("box-count").textContent = `${count} из ${state.size} десертов`;
   $("mobile-count").textContent = `Бокс: ${count} из ${state.size}`;
-  $("box-total").textContent = price(total);
-  $("mobile-total").textContent = price(total);
-  $("box-savings").hidden = !savings;
-  $("box-savings").textContent = savings ? `Скидка ${price(savings)}` : "";
+  updateBoxTotals();
   $("clear-box").disabled = count === 0;
   $("fill-hits").disabled = count === state.size;
   boxFeedback();
@@ -316,34 +478,42 @@ function updateCorporate() {
   updateOrderSummary();
 }
 
-function giftLines() {
+function giftLines({ savings }) {
   const quantities = new Map();
   state.items.forEach(({ name }) => quantities.set(name, (quantities.get(name) || 0) + 1));
   const flavors = [...quantities].map(([name, count]) => `${name} × ${count}`);
-  const { savings, total } = giftQuote();
   return [
     `Подарочный бокс на ${state.size} десертов`,
     flavors.length ? `Состав: ${flavors.join(", ")}` : "Десерты ещё не выбраны",
     `Лента: ${RIBBONS[state.ribbon].name.toLowerCase()}`,
     `Открытка: ${$("greeting").value.trim() || "без подписи"}`,
-    ...(savings ? [`Скидка: ${price(savings)}`] : []),
-    `Итого: ${price(total)}`
+    ...(savings ? [`Скидка: ${price(savings)}`] : [])
   ];
 }
 
-function corporateLines() {
-  const { count, logo, percent, total } = corporateQuote();
+function corporateLines({ count, logo, percent }) {
   return [
     "Праздничные и корпоративные наборы",
     `Коробок: ${count} · десертов в каждой: ${state.corporateSize}`,
     `Открытка с логотипом: ${logo ? "да" : "нет"}`,
-    ...(percent ? [`Объёмная скидка: ${percent}%`] : []),
-    `Ориентировочный бюджет: ${price(total)}`
+    ...(percent ? [`Объёмная скидка: ${percent}%`] : [])
   ];
 }
 
 function orderLines() {
-  return state.orderType === "corporate" ? corporateLines() : giftLines();
+  const corporate = state.orderType === "corporate";
+  const quote = corporate ? corporateQuote() : giftQuote();
+  const lines = corporate ? corporateLines(quote) : giftLines(quote);
+  const subtotal = drinksSubtotal();
+  if (subtotal) {
+    lines.push(`${corporate ? "Бюджет наборов" : "Стоимость бокса"}: ${price(quote.total)}`, "Напитки:");
+    state.drinks.forEach((drink) => {
+      lines.push(`- ${drinkLabel(drink)} × ${drink.quantity} — ${price(drink.unitPrice * drink.quantity)}`);
+    });
+    lines.push(`Напитки всего: ${price(subtotal)}`);
+  }
+  lines.push(`${corporate ? "Ориентировочный бюджет" : "Итого"}: ${price(quote.total + subtotal)}`);
+  return lines;
 }
 
 function updateOrderSummary() {
@@ -678,6 +848,7 @@ function wireMenu() {
 
 renderControls();
 renderCatalog();
+renderDrinkMenu();
 renderBranches();
 updateFilter();
 updateBox();
@@ -686,6 +857,7 @@ updateCorporate();
 applyPickupBounds();
 updateMobileBar();
 wireBuilder();
+wireDrinks();
 wireCorporate();
 wirePhone();
 wireOrder();

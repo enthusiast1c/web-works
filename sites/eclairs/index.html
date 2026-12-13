@@ -43,6 +43,8 @@
       </a>
       <nav class="navigation" id="navigation" aria-label="Навигация по странице">
         <a href="#builder">Конструктор бокса</a><a href="#corporate">Корпоративам</a><a href="#branches">Филиалы</a>
+        <a href="https://vk.ru/eklernaya22" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">ВК</a>
+        <a href="https://go.2gis.com/x2j1l" target="_blank" rel="noopener noreferrer">2ГИС</a>
         <a class="mobile-phone" href="tel:+79937430625">+7 993 743-06-25</a>
       </nav>
       <div class="header-actions">
@@ -66,7 +68,7 @@
         <ul class="trust" aria-label="О кондитерской">
           <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> 4 филиала в Барнауле</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Ежедневно 09:00–20:30</li>
-          <li><a data-map="2gis" href="https://2gis.ru/barnaul/search/Эклерная%20Елены%20Токаревой" target="_blank" rel="noopener"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg> 4.8 в 2ГИС</a></li>
+          <li><a href="https://go.2gis.com/x2j1l" target="_blank" rel="noopener noreferrer"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg> 4.8 в 2ГИС</a></li>
         </ul>
       </div>
       <div class="hero-picture">
@@ -98,16 +100,41 @@
               <textarea id="greeting" rows="2" maxlength="150" placeholder="Напишите пожелание"></textarea>
               <div class="postcard"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><p id="postcard-text">Здесь будет ваше поздравление</p></div>
             </div>
-            <div class="box-total"><div><span class="field-label">Итого</span><small id="box-savings" hidden></small></div><strong id="box-total">0 ₽</strong></div>
+            <div class="box-total"><div><span class="field-label">Итого</span><small id="box-savings" hidden></small><a class="box-drinks" id="box-drinks" href="#drinks-cart" hidden></a></div><strong id="box-total">0 ₽</strong></div>
             <button type="button" id="box-checkout" class="button button-primary full-button">К предзаказу <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <p class="box-feedback" id="box-feedback" role="status"></p>
           </aside>
           <div class="catalog">
-            <h3 class="subheading" id="desserts">Витрина десертов</h3>
-            <div class="filters" id="filters" role="group" aria-label="Фильтры десертов"></div>
+            <h3 class="subheading" id="desserts">Витрина эклеров</h3>
+            <div class="filters" id="filters" role="group" aria-label="Фильтры эклеров"></div>
             <div class="dessert-grid" id="dessert-grid"></div>
+            <p class="catalog-note">В витрине филиалов также есть сезонные и корпусные десерты — при запуске добавим полный актуальный ассортимент</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="drinks wrap" id="drinks" aria-labelledby="drinks-title">
+      <div class="section-intro">
+        <h2 id="drinks-title">Кофе и напитки к боксу</h2>
+        <p>Выберите напиток, объём и добавки. Стоимость войдёт в общий предзаказ.</p>
+      </div>
+      <div class="drinks-layout">
+        <div class="drinks-menu" id="drinks-menu">
+          <div class="drink-tabs" id="drink-tabs" role="tablist" aria-label="Категории напитков">
+            <button type="button" class="button button-outline" id="tab-coffee" role="tab" aria-selected="true" aria-controls="drink-coffee">Кофе</button>
+            <button type="button" class="button button-outline" id="tab-tea" role="tab" aria-selected="false" aria-controls="drink-tea" tabindex="-1">Чай и какао</button>
+          </div>
+          <div class="drink-list" id="drink-coffee" role="tabpanel" aria-labelledby="tab-coffee"></div>
+          <div class="drink-list" id="drink-tea" role="tabpanel" aria-labelledby="tab-tea" hidden></div>
+        </div>
+        <aside class="drinks-cart" id="drinks-cart" aria-labelledby="drinks-cart-title">
+          <h3 class="subheading" id="drinks-cart-title" tabindex="-1">Напитки в заказе</h3>
+          <p id="drinks-empty">Вы ещё не добавили напитки.</p>
+          <ul id="drink-cart-items" hidden></ul>
+          <div class="drinks-subtotal" id="drinks-subtotal" hidden><span>Напитки всего</span><strong id="drinks-total"></strong></div>
+          <p class="sr-only" id="drink-status" role="status"></p>
+        </aside>
       </div>
     </section>
 
@@ -155,6 +182,10 @@
         <div class="order-layout">
           <fieldset class="branch-list" id="branch-list">
             <legend>Где получить заказ</legend>
+            <div class="contact-links branch-links">
+              <a href="https://vk.ru/eklernaya22" target="_blank" rel="noopener noreferrer">ВКонтакте <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+              <a href="https://go.2gis.com/x2j1l" target="_blank" rel="noopener noreferrer">Филиалы в 2ГИС <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+            </div>
             <div class="branch-options" id="branch-options"></div>
           </fieldset>
           <form id="order-form" class="order-form">
@@ -198,7 +229,7 @@
             <div class="contact-links"><a href="https://wa.me/79937430625" target="_blank" rel="noopener">WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="https://t.me/+79937430625" target="_blank" rel="noopener">Telegram <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
           </div>
           <div class="contact-card contact-social">
-            <div class="contact-links"><a href="https://vk.com/eklernaya22" target="_blank" rel="noopener">ВКонтакте <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a data-map="2gis" href="https://2gis.ru/barnaul/search/Эклерная%20Елены%20Токаревой" target="_blank" rel="noopener">2ГИС <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+            <div class="contact-links"><a href="https://vk.ru/eklernaya22" target="_blank" rel="noopener noreferrer">ВКонтакте <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="https://go.2gis.com/x2j1l" target="_blank" rel="noopener noreferrer">2ГИС <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
             <a class="yandex-contact" data-map="yandex" href="https://yandex.ru/maps/197/barnaul/" target="_blank" rel="noopener">Яндекс Карты <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
           </div>
         </div>
