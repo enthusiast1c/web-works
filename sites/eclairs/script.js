@@ -688,7 +688,15 @@ function wireCart() {
   });
 }
 
+function fitsBoxMode(dessert) {
+  return state.mode === "mix" || dessert.kind === state.mode;
+}
+
 function addGiftBox() {
+  if (!state.items.every(fitsBoxMode)) {
+    boxFeedback("Состав бокса не соответствует выбранному формату. Уберите лишние десерты или выберите ассорти.");
+    return;
+  }
   const { complete, total, savings } = giftQuote();
   if (!complete) {
     boxFeedback("Добавьте десерты во все ячейки.");
@@ -736,6 +744,9 @@ function fillBox() {
 }
 
 function wireBuilder() {
+  const modeNotice = $("box-mode-notice");
+  let modeNoticeTimer;
+
   watchGroup("filters", (filter) => {
     state.filter = filter;
     updateFilter();
@@ -743,8 +754,16 @@ function wireBuilder() {
   watchGroup("box-modes", (mode) => {
     state.mode = mode;
     state.filter = mode === "mix" ? "all" : mode;
-    setPressed($("box-modes"), mode);
+    const previousCount = state.items.length;
+    state.items = state.items.filter(fitsBoxMode);
     updateFilter();
+    updateBox();
+    clearTimeout(modeNoticeTimer);
+    modeNotice.textContent = "";
+    if (state.items.length < previousCount) {
+      modeNotice.textContent = "Убрали лишние позиции под выбранный формат бокса.";
+      modeNoticeTimer = setTimeout(() => { modeNotice.textContent = ""; }, 2400);
+    }
   });
   watchGroup("box-sizes", (value) => {
     state.size = Number(value);
@@ -811,6 +830,24 @@ function wireBuilder() {
     $("postcard-text").textContent = event.target.value.trim() || "Здесь будет ваше поздравление";
   });
   $("add-box").addEventListener("click", addGiftBox);
+}
+
+function wireReviews() {
+  const track = $("review-grid");
+  const slides = [...track.querySelectorAll(".review")];
+  const dots = [...$("review-dots").querySelectorAll("button")];
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => track.scrollTo({ left: slides[index].offsetLeft }));
+  });
+  track.addEventListener("scroll", () => {
+    const nearest = slides.reduce((closest, slide) =>
+      Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(closest.offsetLeft - track.scrollLeft) ? slide : closest);
+    dots.forEach((dot, index) => {
+      if (slides[index] === nearest) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  }, { passive: true });
 }
 
 function wireCorporate() {
@@ -1023,6 +1060,7 @@ updateCart();
 applyPickupBounds();
 wireBuilder();
 wireDrinks();
+wireReviews();
 wireCorporate();
 wireCart();
 wirePhone();
