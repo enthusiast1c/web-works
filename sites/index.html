@@ -143,16 +143,17 @@
                 </div>
               </div>
               <article class="mobile-project">
-                <img id="project-image" src="./beauty-salon/assets/forma-hero.webp" alt="Вечерняя укладка в салоне FORMA" width="960" height="1200">
+                <div class="mobile-project-media">
+                  <img id="project-image" src="./beauty-salon/assets/forma-hero.webp" alt="Вечерняя укладка в салоне FORMA" width="960" height="1200">
+                </div>
                 <div class="mobile-project-copy">
                   <p class="project-category" id="project-category">Салон красоты</p>
                   <h2 id="project-name">FORMA</h2>
                   <p id="project-summary">Выберите услуги, проверьте сумму и длительность визита, затем запишитесь на удобное время.</p>
-                  <a class="button button-accent mobile-open" data-open-project href="./beauty-salon/" target="_blank" rel="noopener">Открыть живой сайт <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
                 </div>
               </article>
               <div class="xray-panel" id="xray-panel" inert>
-                <div class="xray-clip">
+                <div class="xray-clip" tabindex="0" role="region" aria-labelledby="xray-title">
                   <div class="xray-content">
                     <p class="xray-label"><svg class="icon" aria-hidden="true"><use href="#i-crosshair"/></svg> <span id="xray-label"></span></p>
                     <h2 id="xray-title"></h2>
@@ -162,6 +163,9 @@
               </div>
             </div>
 
+            <div class="mobile-project-actions">
+              <a class="button button-accent mobile-open" data-open-project href="./beauty-salon/" target="_blank" rel="noopener">Открыть живой сайт <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
             <div class="preview-status" aria-hidden="true">
               <span><span class="marker"></span><span id="project-path">./beauty-salon/</span></span>
               <span id="frame-width"></span>
@@ -229,7 +233,7 @@
       <div class="wrap">
         <p class="eyebrow"><span class="marker"></span> Разработка</p>
         <h2 class="section-title" id="pricing-title">Форматы и тарифы</h2>
-        <div class="pricing-grid">
+        <div class="pricing-grid" id="pricing-grid">
           <article class="price-card">
             <div class="price-meta"><span class="price-index">01 //</span><span class="price-duration">2–3 дня</span></div>
             <h3>Базовый</h3>
@@ -268,6 +272,14 @@
             <button type="button" class="button button-outline" data-plan="flagship" aria-haspopup="dialog">Подробнее <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </article>
         </div>
+        <div class="pricing-carousel-controls" hidden>
+          <div class="pricing-dots" role="group" aria-label="Листать тарифы">
+            <button type="button" aria-label="Базовый" aria-controls="pricing-grid" aria-current="true"></button>
+            <button type="button" aria-label="Интерактив" aria-controls="pricing-grid"></button>
+            <button type="button" aria-label="Флагман" aria-controls="pricing-grid"></button>
+          </div>
+          <p class="pricing-swipe" aria-hidden="true">← СВАЙП →</p>
+        </div>
       </div>
     </section>
 
@@ -301,23 +313,25 @@
         </div>
         <button class="plan-close" type="button" aria-label="Закрыть окно" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       </header>
-      <section class="plan-section">
-        <h3>Кому подойдёт</h3>
-        <p id="plan-audience"></p>
-      </section>
-      <section class="plan-section">
-        <h3>Что входит в разработку</h3>
-        <ul class="plan-features" id="plan-features"></ul>
-      </section>
-      <section class="plan-section">
-        <h3>Как проходит работа</h3>
-        <ol class="plan-steps">
-          <li>Обсуждение</li>
-          <li>Прототип</li>
-          <li>Разработка</li>
-          <li>Запуск</li>
-        </ol>
-      </section>
+      <div class="plan-dialog-body" role="region" aria-label="Подробности тарифа">
+        <section class="plan-section">
+          <h3>Кому подойдёт</h3>
+          <p id="plan-audience"></p>
+        </section>
+        <section class="plan-section">
+          <h3>Что входит в разработку</h3>
+          <ul class="plan-features" id="plan-features"></ul>
+        </section>
+        <section class="plan-section">
+          <h3>Как проходит работа</h3>
+          <ol class="plan-steps">
+            <li>Обсуждение</li>
+            <li>Прототип</li>
+            <li>Разработка</li>
+            <li>Запуск</li>
+          </ol>
+        </section>
+      </div>
       <div class="plan-actions">
         <a class="button button-accent" id="discuss-plan" href="#contacts">Обсудить этот формат <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>

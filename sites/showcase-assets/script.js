@@ -4,7 +4,7 @@ const projects = {
     category: "Салон красоты",
     image: "forma-hero.webp",
     alt: "Вечерняя укладка в салоне FORMA",
-    position: "34%",
+    position: "center 20%",
     summary: "Выберите услуги, проверьте сумму и длительность визита, затем запишитесь на удобное время.",
     goal: "Превратить интерес к услуге в онлайн-запись",
     mechanics: [
@@ -18,7 +18,7 @@ const projects = {
     name: "СЛОЙ",
     category: "Тату-студия",
     image: "hero.webp",
-    alt: "Мастер тату-студии СЛОЙ за работой",
+    alt: "Татуировка дракона на плече",
     position: "center",
     summary: "Отфильтруйте работы по стилю, рассмотрите детали и прикиньте стоимость сеанса у подходящего мастера.",
     goal: "Довести от выбора стиля до заявки мастеру",
@@ -34,7 +34,7 @@ const projects = {
     category: "Выездная химчистка",
     image: "sofa.webp",
     alt: "Угловой диван после выездной химчистки",
-    position: "58%",
+    position: "center",
     summary: "Сравните мебель до и после чистки, соберите заказ и узнайте его стоимость и длительность.",
     goal: "Показать результат и собрать заказ на выезд",
     mechanics: [
@@ -99,6 +99,7 @@ const deviceScreen = liveStage.querySelector(".device-screen");
 const frame = document.querySelector("#site-frame");
 const frameWidth = document.querySelector("#frame-width");
 const projectPath = document.querySelector("#project-path");
+const mobileProject = showroom.querySelector(".mobile-project");
 const image = document.querySelector("#project-image");
 const projectCategory = document.querySelector("#project-category");
 const projectName = document.querySelector("#project-name");
@@ -107,13 +108,20 @@ const openLinks = showroom.querySelectorAll("[data-open-project]");
 const deviceButtons = showroom.querySelectorAll("[data-device]");
 const xraySwitch = showroom.querySelector(".xray-switch");
 const xrayPanel = document.querySelector("#xray-panel");
+const xrayClip = xrayPanel.querySelector(".xray-clip");
 const xrayLabel = document.querySelector("#xray-label");
 const xrayTitle = document.querySelector("#xray-title");
 const xrayMechanics = document.querySelector("#xray-mechanics");
 const desktop = matchMedia("(min-width: 960px)");
 const contactHint = document.querySelector("#contact-hint");
 const contactSelection = document.querySelector("#contact-selection");
+const pricingGrid = document.querySelector("#pricing-grid");
+const pricingCards = [...pricingGrid.querySelectorAll(".price-card")];
+const pricingControls = document.querySelector(".pricing-carousel-controls");
+const pricingDots = [...pricingControls.querySelectorAll(".pricing-dots button")];
+const mobilePricing = matchMedia("(width < 768px)");
 const planDialog = document.querySelector(".plan-dialog");
+const planDialogBody = planDialog.querySelector(".plan-dialog-body");
 const planTitle = document.querySelector("#plan-title");
 const planIndex = document.querySelector("#plan-index");
 const planPrice = document.querySelector("#plan-price");
@@ -124,6 +132,7 @@ let selectedProject;
 let preferredProject = "";
 let preferredPlan = "";
 let pressedBackdrop = false;
+let pricingAnimation = 0;
 
 function projectLink(path) {
   // При открытии HTML с диска браузер показывает содержимое папки без index.html.
@@ -171,6 +180,7 @@ function selectProject(tab) {
     item.append(copy);
     return item;
   }));
+  xrayClip.scrollTop = 0;
   syncFrame();
 }
 
@@ -185,6 +195,29 @@ function showContactHint() {
   const values = [preferredProject, preferredPlan].filter(Boolean);
   contactSelection.textContent = values.join(" · ");
   contactHint.hidden = values.length === 0;
+}
+
+function pricingOffset(card) {
+  const area = pricingGrid.getBoundingClientRect();
+  const item = card.getBoundingClientRect();
+  return item.left + item.width / 2 - area.left - area.width / 2;
+}
+
+function schedulePricingDots() {
+  if (!mobilePricing.matches || pricingAnimation) return;
+  pricingAnimation = requestAnimationFrame(() => {
+    pricingAnimation = 0;
+    const distances = pricingCards.map(card => Math.abs(pricingOffset(card)));
+    const active = distances.indexOf(Math.min(...distances));
+    for (const [index, dot] of pricingDots.entries()) {
+      dot.setAttribute("aria-current", String(index === active));
+    }
+  });
+}
+
+function updatePricingLayout() {
+  planDialogBody.tabIndex = mobilePricing.matches ? 0 : -1;
+  schedulePricingDots();
 }
 
 tabList.setAttribute("role", "tablist");
@@ -240,12 +273,26 @@ xraySwitch.addEventListener("click", () => {
   xraySwitch.setAttribute("aria-checked", String(showAnalysis));
   xrayPanel.inert = !showAnalysis;
   liveStage.inert = showAnalysis;
+  mobileProject.inert = showAnalysis;
+  if (showAnalysis) xrayClip.scrollTop = 0;
 });
 
 document.querySelector("#similar-project").addEventListener("click", () => {
   preferredProject = selectedProject.name;
   showContactHint();
 });
+
+for (const [index, dot] of pricingDots.entries()) {
+  dot.addEventListener("click", () => {
+    pricingGrid.scrollTo({ left: pricingGrid.scrollLeft + pricingOffset(pricingCards[index]) });
+  });
+}
+
+pricingControls.hidden = false;
+pricingGrid.addEventListener("scroll", schedulePricingDots, { passive: true });
+new ResizeObserver(schedulePricingDots).observe(pricingGrid);
+mobilePricing.addEventListener("change", updatePricingLayout);
+updatePricingLayout();
 
 for (const button of document.querySelectorAll("[data-plan]")) {
   button.addEventListener("click", () => {
@@ -265,6 +312,7 @@ for (const button of document.querySelectorAll("[data-plan]")) {
     }));
     planDialog.showModal();
     planDialog.scrollTop = 0;
+    planDialogBody.scrollTop = 0;
   });
 }
 
