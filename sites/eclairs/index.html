@@ -27,6 +27,8 @@
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.4 1.1 6.2-5.5-3-5.5 3 1.1-6.2L3 9.5l6.3-.8Z"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10Z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Zm4 2V6a3 3 0 1 1 6 0v4"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
@@ -42,14 +44,15 @@
         <span><strong>Эклерная</strong><small>Елены Токаревой</small></span>
       </a>
       <nav class="navigation" id="navigation" aria-label="Навигация по странице">
-        <a href="#builder">Конструктор бокса</a><a href="#corporate">Корпоративам</a><a href="#branches">Филиалы</a>
-        <a href="https://vk.ru/eklernaya22" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">ВК</a>
-        <a href="https://go.2gis.com/x2j1l" target="_blank" rel="noopener noreferrer">2ГИС</a>
+        <a href="#builder">Боксы и десерты</a><a href="#drinks">Напитки</a><a href="#corporate">Корпоративам</a><a href="#branches">Филиалы</a>
         <a class="mobile-phone" href="tel:+79937430625">+7 993 743-06-25</a>
       </nav>
       <div class="header-actions">
         <a class="header-phone" href="tel:+79937430625" aria-label="Позвонить по номеру +7 993 743-06-25"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 993 743-06-25</span></a>
-        <a class="button button-primary header-box" href="#box"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg> Ваш бокс <span id="header-count" class="count">0</span></a>
+        <button class="button button-primary header-cart" type="button" data-open-cart aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="header-cart-copy">Корзина <span id="header-total">0 ₽</span></span><span id="header-count" class="count">0</span>
+        </button>
         <button class="menu-button" id="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
@@ -86,6 +89,7 @@
           <aside class="box-panel" id="box" aria-labelledby="box-title" tabindex="-1">
             <div class="box-heading"><h3 id="box-title">Ваш бокс</h3><span id="box-count" aria-live="polite"></span></div>
             <div class="size-options" id="box-sizes" role="group" aria-label="Размер бокса"></div>
+            <div class="box-modes" id="box-modes" role="group" aria-label="Тип наполнения бокса"></div>
             <a class="mobile-catalog-link" href="#desserts">К выбору десертов <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
             <div class="box-preview" id="box-preview">
               <ol class="slots" id="box-slots" aria-label="Ячейки подарочного бокса"></ol>
@@ -100,15 +104,14 @@
               <textarea id="greeting" rows="2" maxlength="150" placeholder="Напишите пожелание"></textarea>
               <div class="postcard"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><p id="postcard-text">Здесь будет ваше поздравление</p></div>
             </div>
-            <div class="box-total"><div><span class="field-label">Итого</span><small id="box-savings" hidden></small><a class="box-drinks" id="box-drinks" href="#drinks-cart" hidden></a></div><strong id="box-total">0 ₽</strong></div>
-            <button type="button" id="box-checkout" class="button button-primary full-button">К предзаказу <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <div class="box-total"><div><span class="field-label">Стоимость бокса</span><small id="box-savings" hidden></small></div><strong id="box-total">0 ₽</strong></div>
+            <button type="button" id="add-box" class="button button-primary full-button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Добавить бокс в корзину</button>
             <p class="box-feedback" id="box-feedback" role="status"></p>
           </aside>
           <div class="catalog">
-            <h3 class="subheading" id="desserts">Витрина эклеров</h3>
-            <div class="filters" id="filters" role="group" aria-label="Фильтры эклеров"></div>
+            <h3 class="subheading" id="desserts">Витрина десертов</h3>
+            <div class="filters" id="filters" role="group" aria-label="Фильтры десертов"></div>
             <div class="dessert-grid" id="dessert-grid"></div>
-            <p class="catalog-note">В витрине филиалов также есть сезонные и корпусные десерты — при запуске добавим полный актуальный ассортимент</p>
           </div>
         </div>
       </div>
@@ -119,22 +122,13 @@
         <h2 id="drinks-title">Кофе и напитки к боксу</h2>
         <p>Выберите напиток, объём и добавки. Стоимость войдёт в общий предзаказ.</p>
       </div>
-      <div class="drinks-layout">
-        <div class="drinks-menu" id="drinks-menu">
-          <div class="drink-tabs" id="drink-tabs" role="tablist" aria-label="Категории напитков">
-            <button type="button" class="button button-outline" id="tab-coffee" role="tab" aria-selected="true" aria-controls="drink-coffee">Кофе</button>
-            <button type="button" class="button button-outline" id="tab-tea" role="tab" aria-selected="false" aria-controls="drink-tea" tabindex="-1">Чай и какао</button>
-          </div>
-          <div class="drink-list" id="drink-coffee" role="tabpanel" aria-labelledby="tab-coffee"></div>
-          <div class="drink-list" id="drink-tea" role="tabpanel" aria-labelledby="tab-tea" hidden></div>
+      <div id="drinks-menu">
+        <div class="drink-tabs" id="drink-tabs" role="tablist" aria-label="Категории напитков">
+          <button type="button" class="button button-outline" id="tab-coffee" role="tab" aria-selected="true" aria-controls="drink-coffee">Кофе</button>
+          <button type="button" class="button button-outline" id="tab-tea" role="tab" aria-selected="false" aria-controls="drink-tea" tabindex="-1">Чай и какао</button>
         </div>
-        <aside class="drinks-cart" id="drinks-cart" aria-labelledby="drinks-cart-title">
-          <h3 class="subheading" id="drinks-cart-title" tabindex="-1">Напитки в заказе</h3>
-          <p id="drinks-empty">Вы ещё не добавили напитки.</p>
-          <ul id="drink-cart-items" hidden></ul>
-          <div class="drinks-subtotal" id="drinks-subtotal" hidden><span>Напитки всего</span><strong id="drinks-total"></strong></div>
-          <p class="sr-only" id="drink-status" role="status"></p>
-        </aside>
+        <div class="drink-list" id="drink-coffee" role="tabpanel" aria-labelledby="tab-coffee"></div>
+        <div class="drink-list" id="drink-tea" role="tabpanel" aria-labelledby="tab-tea" hidden></div>
       </div>
     </section>
 
@@ -154,7 +148,7 @@
           <div class="size-options corporate-sizes" id="corporate-sizes" role="group" aria-label="Размер корпоративного бокса"></div>
           <label class="switch-label"><input type="checkbox" id="corporate-card" role="switch"><span>Фирменная открытка с логотипом</span></label>
           <div class="corporate-total"><div><span class="field-label">Ориентировочный бюджет</span><small id="corporate-discount"></small></div><strong id="corporate-total" aria-live="polite"></strong></div>
-          <button type="button" class="button button-primary full-button" id="corporate-checkout">Перенести расчёт в предзаказ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="button button-primary full-button" id="add-corporate"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Добавить расчёт в корзину</button>
         </div>
       </div>
     </section>
@@ -190,10 +184,6 @@
           </fieldset>
           <form id="order-form" class="order-form">
             <h3 class="subheading" id="order" tabindex="-1">Данные для предзаказа</h3>
-            <div class="order-types" role="group" aria-label="Тип заказа">
-              <button type="button" data-order-type="box" aria-pressed="true">Подарочный бокс</button>
-              <button type="button" data-order-type="corporate" aria-pressed="false">Корпоративные наборы</button>
-            </div>
             <div class="order-summary" id="order-summary"></div>
             <div class="form-grid">
               <label>Имя<input name="customer" autocomplete="name" maxlength="80" placeholder="Ваше имя" required></label>
@@ -210,38 +200,38 @@
       </div>
     </section>
 
-    <section class="faq wrap" aria-labelledby="faq-title">
-      <h2 id="faq-title">Частые вопросы</h2>
-      <div class="faq-items">
-        <details><summary>Можно ли положить одинаковые десерты?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Да. Нажмите «В бокс» на карточке вкуса столько раз, сколько десертов хотите добавить.</p></details>
-        <details><summary>Как уточнить состав и аллергены?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>На карточках есть схема слоёв. Если у вас аллергия, уточните полный состав и условия приготовления у кондитерской по телефону.</p></details>
-        <details><summary>Как согласовать время и стоимость доставки?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Выберите курьера и укажите адрес и желаемое время в предзаказе. Стоимость и время доставки можно уточнить по телефону.</p></details>
-      </div>
-    </section>
-
-    <section class="contact-section" aria-labelledby="contacts-title">
-      <div class="wrap">
-        <div class="contact-layout">
-          <div><h2 id="contacts-title">Контакты</h2><p>Барнаул · Ежедневно, 09:00–20:30</p></div>
-          <div class="contact-card">
-            <a href="tel:+79937430625">+7 993 743-06-25</a>
-            <a href="tel:+79952441983">+7 995 244-19-83</a>
-            <div class="contact-links"><a href="https://wa.me/79937430625" target="_blank" rel="noopener">WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="https://t.me/+79937430625" target="_blank" rel="noopener">Telegram <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
-          </div>
-          <div class="contact-card contact-social">
-            <div class="contact-links"><a href="https://vk.ru/eklernaya22" target="_blank" rel="noopener noreferrer">ВКонтакте <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="https://go.2gis.com/x2j1l" target="_blank" rel="noopener noreferrer">2ГИС <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
-            <a class="yandex-contact" data-map="yandex" href="https://yandex.ru/maps/197/barnaul/" target="_blank" rel="noopener">Яндекс Карты <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
-          </div>
-        </div>
-        <footer class="copyright">© Эклерная Елены Токаревой</footer>
-      </div>
-    </section>
   </main>
 
-  <div class="mobile-bar" id="mobile-bar" hidden>
-    <div><strong id="mobile-count">Бокс: 0 из 6</strong><span id="mobile-total">0 ₽</span></div>
-    <button class="button button-primary" id="mobile-checkout" type="button">Оформить <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <footer class="contact-section" aria-labelledby="contacts-title">
+    <div class="wrap">
+      <div class="contact-layout">
+        <div><h2 id="contacts-title">Эклерная Елены Токаревой</h2><p>Барнаул · Ежедневно, 09:00–20:30</p></div>
+        <div class="contact-details">
+          <div class="contact-phones"><a href="tel:+79937430625">+7 993 743-06-25</a><a href="tel:+79952441983">+7 995 244-19-83</a></div>
+          <div class="contact-links"><a href="https://vk.ru/eklernaya22" target="_blank" rel="noopener noreferrer">ВКонтакте <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="https://go.2gis.com/x2j1l" target="_blank" rel="noopener noreferrer">2ГИС <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+        </div>
+      </div>
+      <p class="copyright">© Эклерная Елены Токаревой</p>
+    </div>
+  </footer>
+
+  <div class="cart-bar" id="cart-bar" hidden>
+    <div><strong id="bar-total"></strong><span id="bar-count"></span></div>
+    <button class="button button-primary" type="button" data-open-cart aria-haspopup="dialog">Корзина <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </div>
+  <p class="sr-only" id="cart-status" role="status"></p>
+
+  <dialog class="cart-drawer" id="cart" aria-labelledby="cart-title">
+    <form method="dialog"><button class="dialog-close" type="submit" aria-label="Закрыть корзину"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    <h2 id="cart-title" tabindex="-1">Корзина</h2>
+    <p id="cart-empty">Корзина пока пуста.</p>
+    <ul class="cart-items" id="cart-items" hidden></ul>
+    <div class="cart-footer" id="cart-footer" hidden>
+      <p class="cart-savings" id="cart-savings" hidden></p>
+      <div class="cart-total" aria-live="polite" aria-atomic="true"><span id="cart-total-label">Итого</span><strong id="cart-total"></strong></div>
+      <button class="button button-primary full-button" type="button" id="cart-checkout">Перейти к оформлению <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </dialog>
 
   <dialog class="confirmation" id="confirmation" aria-labelledby="confirmation-title">
     <form method="dialog"><button class="dialog-close" type="submit" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>

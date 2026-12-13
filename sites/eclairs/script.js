@@ -1,6 +1,6 @@
 "use strict";
 
-const DESSERTS = [
+const ECLAIRS = [
   {
     id: "strawberry", name: "Эклер Клубничный", price: 299, image: "",
     tags: ["Ягодный", "Хит"], filters: ["fruit", "hit"],
@@ -87,30 +87,80 @@ const DESSERTS = [
   }
 ];
 
+const MOUSSE_DESSERTS = [
+  {
+    id: "heart", name: "Сердце малина–личи", price: 360, image: "",
+    tags: ["Малина", "Личи"], filters: ["fruit", "signature", "hit"],
+    art: ["#f3dfe4", "#e9879d", "#a53254", "#ffd9df", "spark", "heart"],
+    layers: [["Малиновый велюр", "#b63c63"], ["Мусс из личи", "#f5dbc9"], ["Малиновое конфи", "#a92e53"], ["Бисквит", "#d5a077"]]
+  },
+  {
+    id: "apple", name: "Спелое яблоко", price: 340, image: "",
+    tags: ["Яблоко", "Корица"], filters: ["signature", "hit"],
+    art: ["#e6ebd8", "#c5d48e", "#77934e", "#566c3e", "leaf", "apple"],
+    layers: [["Шоколадный корпус", "#859e62"], ["Ванильный мусс", "#eadab2"], ["Яблочное компоте с корицей", "#adb274"], ["Бисквит", "#cc9b69"]]
+  },
+  {
+    id: "mango-passion", name: "Манго–маракуйя", price: 360, image: "",
+    tags: ["Тропические фрукты", "С кислинкой"], filters: ["signature", "hit"],
+    art: ["#f7e7c6", "#ffd67f", "#dc782e", "#667a44", "leaf", "mango"],
+    layers: [["Шоколадный велюр", "#e4a344"], ["Мусс из манго", "#f6d675"], ["Конфи из маракуйи", "#e3a23d"], ["Ванильный бисквит", "#cc995e"]]
+  },
+  {
+    id: "coffee-bean", name: "Кофейное зерно", price: 320, image: "",
+    tags: ["Эспрессо", "Шоколад"], filters: ["chocolate", "signature", "hit"],
+    art: ["#eee1d9", "#a66f54", "#522e23", "#4b2920", "seam", "bean"],
+    layers: [["Шоколадный корпус", "#6a4135"], ["Мусс с эспрессо", "#be967f"], ["Ганаш из тёмного шоколада", "#624033"], ["Бисквит с какао", "#92654d"]]
+  },
+  {
+    id: "pear-vanilla", name: "Груша–ваниль", price: 340, image: "",
+    tags: ["Груша", "Ваниль"], filters: ["signature"],
+    art: ["#eef0d9", "#e4dc9c", "#99a263", "#58683c", "leaf", "pear"],
+    layers: [["Шоколадный корпус", "#abaf72"], ["Ванильный мусс", "#f1dfb8"], ["Грушевое компоте", "#d4c779"], ["Бисквит", "#c99b69"]]
+  },
+  {
+    id: "cherry", name: "Спелая вишня", price: 350, image: "",
+    tags: ["Вишня", "С кислинкой"], filters: ["fruit", "signature"],
+    art: ["#f2dfe5", "#de7d92", "#88223f", "#576545", "stem", "cherry"],
+    layers: [["Вишнёвый велюр", "#af405a"], ["Сливочный мусс", "#ecd2cb"], ["Вишнёвое конфи", "#9d3352"], ["Бисквит", "#c58d66"]]
+  }
+];
+
+const DESSERTS = [
+  ...ECLAIRS.map((dessert) => ({ ...dessert, kind: "eclair" })),
+  ...MOUSSE_DESSERTS.map((dessert) => ({ ...dessert, kind: "mousse" }))
+];
+
 const DRINKS = {
   coffee: [
-    { name: "Эспрессо", sizes: [[30, 170]] },
-    { name: "Американо", sizes: [[200, 200], [300, 200]] },
-    { name: "Капучино", sizes: [[200, 220], [300, 250]] },
-    { name: "Флэт уайт", sizes: [[200, 250]] },
-    { name: "Латте", sizes: [[300, 230], [400, 270]] },
-    { name: "Раф классический", sizes: [[300, 269], [400, 289]] },
-    { name: "Раф", variants: ["Раф лавандовый", "Раф медовый", "Раф арахисовый"], sizes: [[300, 279], [400, 299]] },
-    { name: "Латте с добавками", variants: ["Латте карамельный", "Латте баунти"], sizes: [[300, 279], [400, 299]] },
-    { name: "Латте банановый с корицей", sizes: [[300, 329]] }
+    { name: "Эспрессо", sizes: [[30, 170]], image: "", art: ["espresso", "#eee1d7", "#53362b", "#ddbf91"] },
+    { name: "Американо", sizes: [[200, 200], [300, 200]], image: "", art: ["tea", "#e9ded8", "#704935", "#cbab7c"] },
+    { name: "Капучино", sizes: [[200, 220], [300, 250]], image: "", art: ["cup", "#f1e4d7", "#ad7351", "#f0d7b6", "foam"] },
+    { name: "Флэт уайт", sizes: [[200, 250]], image: "", art: ["cup", "#eee6d8", "#946347", "#f3dbb9", "foam"] },
+    { name: "Латте", sizes: [[300, 230], [400, 270]], image: "", art: ["glass", "#f2e6d9", "#a46749", "#f5e1c4", "foam"] },
+    { name: "Раф классический", sizes: [[300, 269], [400, 289]], image: "", art: ["glass", "#f3e7d6", "#ba8b64", "#fff1d2", "foam"] },
+    { name: "Раф лавандовый", sizes: [[300, 279], [400, 299]], image: "", art: ["glass", "#ece1eb", "#ad82a1", "#f5dfdb", "lavender"] },
+    { name: "Раф медовый", sizes: [[300, 279], [400, 299]], image: "", art: ["glass", "#f6e8cd", "#c58d48", "#fae5b3", "honey"] },
+    { name: "Раф арахисовый", sizes: [[300, 279], [400, 299]], image: "", art: ["glass", "#efdfcf", "#a77350", "#edcea9", "honey"] },
+    { name: "Латте карамельный", sizes: [[300, 279], [400, 299]], image: "", art: ["glass", "#f0dfc9", "#a7653f", "#f3d4a0", "honey"] },
+    { name: "Латте баунти", sizes: [[300, 279], [400, 299]], image: "", art: ["glass", "#eee0d5", "#754a3a", "#f6ead7", "cocoa"] },
+    { name: "Латте банановый с корицей", sizes: [[300, 329]], image: "", art: ["glass", "#f5eacb", "#b4874d", "#ffedb5", "honey"] }
   ],
   tea: [
-    { name: "Листовой чай", variants: ["Чай молочный улун", "Чай чёрный «Белый храм»", "Чай травяной"], sizes: [[300, 200]] },
-    { name: "Фруктовый чай", variants: ["Чай облепиха-маракуйя", "Чай лимон-имбирь"], sizes: [[300, 219], [400, 239]] },
-    { name: "Какао с маршмеллоу", sizes: [[300, 249]] },
-    { name: "Матча зелёная", sizes: [[300, 290]] },
-    { name: "Горячий шоколад", sizes: [[300, 349]] }
+    { name: "Чай молочный улун", sizes: [[300, 200]], image: "", art: ["tea", "#eeedd6", "#bdac62", "#e9d483", "leaf"] },
+    { name: "Чай чёрный «Белый храм»", sizes: [[300, 200]], image: "", art: ["tea", "#f1e2d4", "#aa6134", "#eabe74"] },
+    { name: "Чай травяной", sizes: [[300, 200]], image: "", art: ["tea", "#e7ecd9", "#9d9a51", "#ded88a", "leaf"] },
+    { name: "Чай облепиха-маракуйя", sizes: [[300, 219], [400, 239]], image: "", art: ["tea", "#f7e6cb", "#d38438", "#f4c578", "berries"] },
+    { name: "Чай лимон-имбирь", sizes: [[300, 219], [400, 239]], image: "", art: ["tea", "#f4edce", "#c49448", "#f4d87a", "lemon"] },
+    { name: "Какао с маршмеллоу", sizes: [[300, 249]], image: "", art: ["cup", "#efdfda", "#895948", "#e7b5a2", "marshmallow"] },
+    { name: "Матча зелёная", sizes: [[300, 290]], image: "", art: ["glass", "#e5ead7", "#6f8c46", "#d9e3ad", "leaf"] },
+    { name: "Горячий шоколад", sizes: [[300, 349]], image: "", art: ["cup", "#eadbd2", "#61392e", "#c99475", "cocoa"] }
   ]
 };
 
 const DRINK_EXTRAS = [
-  { id: "milk", name: "Альтернативное молоко", price: 50 },
-  { id: "syrup", name: "Дополнительный сироп", price: 50 }
+  { id: "milk", name: "Альтернативное молоко", label: "Альт. молоко", price: 50 },
+  { id: "syrup", name: "Дополнительный сироп", label: "Сироп", price: 50 }
 ];
 
 const BOX_FORMATS = {
@@ -142,9 +192,12 @@ const BRANCHES = [
 ];
 
 const FILTERS = [
-  ["all", "Все"], ["hit", "Хиты"], ["classic", "Классика"], ["signature", "Авторские"],
+  ["all", "Все"], ["eclair", "Эклеры"], ["mousse", "Корпусные десерты"],
+  ["hit", "Хиты"], ["classic", "Классика"], ["signature", "Авторские"],
   ["fruit", "Ягодные и цитрус"], ["chocolate", "Шоколад и карамель"]
 ];
+
+const BOX_MODES = [["mix", "Ассорти (микс)"], ["eclair", "Только эклеры"], ["mousse", "Только корпусные"]];
 
 const BRAND = "Эклерная Елены Токаревой";
 const PHONE_TEMPLATE = "+7-(9XX)-XXX-XX-XX";
@@ -154,12 +207,12 @@ const BAKERY_HOURS = { open: "09:00", close: "20:30" };
 const state = {
   size: 6,
   items: [],
-  drinks: [],
+  mode: "mix",
+  cart: [],
   ribbon: 0,
   filter: "all",
   corporateSize: 6,
-  branch: 0,
-  orderType: "box"
+  branch: 0
 };
 
 const $ = (id) => document.getElementById(id);
@@ -178,28 +231,48 @@ const DECORATIONS = {
   shards: "m95 60 18-12 1 15Zm25 3 6-17 13 10Zm19 2 17-15-3 18Z",
   seeds: "M87 54a2 2 0 1 0 0 .1Zm16 11a2 2 0 1 0 0 .1Zm12-10a2 2 0 1 0 0 .1Zm13 8a2 2 0 1 0 0 .1Zm13-11a2 2 0 1 0 0 .1Zm17 12a2 2 0 1 0 0 .1Z",
   leaf: "M122 44c-3-13 6-23 19-26-1 13-7 23-19 26Z",
-  spark: "m101 51 3 5-3 5-3-5Zm40 10 3 5-3 5-3-5Zm-7-16 2 3-2 3-2-3Z"
+  spark: "m101 51 3 5-3 5-3-5Zm40 10 3 5-3 5-3-5Zm-7-16 2 3-2 3-2-3Z",
+  seam: "M97 88c24-1 24-35 47-42",
+  stem: "M120 45q-4-17 18-27"
+};
+
+const MOUSSE_SHAPES = {
+  heart: "M120 44c21-27 56-23 61 4 5 28-33 48-61 61-28-13-66-34-61-61 5-27 40-31 61-4Z",
+  apple: "M120 40c26-20 54-5 53 24-2 24-19 42-36 42-7 0-12-5-17-5s-10 5-17 5c-19 0-35-20-36-42-1-28 29-44 53-24Z",
+  mango: "M153 28c21 4 33 23 25 39-12 25-41 41-68 37-21-3-31-16-26-33 6-24 44-50 69-43Z",
+  bean: "M159 32c25 15 18 42-4 58-26 19-64 18-77-4-11-18 5-38 24-50 18-11 41-14 57-4Z",
+  pear: "M120 29c19 0 18 16 28 28 10 11 19 18 17 33-3 15-24 20-45 20-23 0-42-6-44-21-3-16 7-25 16-35 11-11 9-25 28-25Z",
+  cherry: "M120 41c13-10 36-9 47 7 11 16 8 34-3 47-12 14-30 14-44 8-14 6-32 6-44-8-11-13-14-31-3-47 11-16 34-17 47-7Z"
 };
 
 function dessertArt(dessert, instance, mini = false) {
-  const [, light, dark, accent, decoration] = dessert.art;
+  const [, light, dark, accent, decoration, shape] = dessert.art;
   const gradient = `glaze-${instance}`;
+  const lineDecor = ["drizzle", "stem", "seam"].includes(decoration);
+  const filling = shape
+    ? `<path d="${MOUSSE_SHAPES[shape]}" fill="url(#${gradient})" stroke="${dark}" stroke-width="1.5"/>
+       <path d="M92 66c4-8 9-13 17-17" fill="none" stroke="#fff9e6" stroke-width="4" stroke-linecap="round" opacity=".38"/>`
+    : `<path d="M37 73c0-20 17-30 47-30h74c30 0 47 10 47 30S186 99 158 99H84c-28 0-47-6-47-26Z" fill="#be7941" stroke="#985e32" stroke-width="1.5"/>
+       <path d="M46 81c17 10 35 12 53 11h49c20 0 33-4 45-12" fill="none" stroke="#f0b575" stroke-width="3" stroke-linecap="round"/>
+       <path d="M47 64c0-18 14-25 35-25h76c24 0 41 8 41 25s-16 26-40 26H84c-23 0-37-9-37-26Z" fill="url(#${gradient})" stroke="${dark}" stroke-width="1.5"/>
+       <path d="M61 58c7-8 16-10 34-10h55" fill="none" stroke="#fff9e6" stroke-width="3" stroke-linecap="round" opacity=".42"/>`;
   const visual = `<svg viewBox="0 0 240 130" aria-hidden="true">
     <defs><linearGradient id="${gradient}" x2=".28" y2="1"><stop stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>
-    <ellipse cx="121" cy="104" rx="77" ry="8" fill="#573221" opacity=".14"/>
-    <g transform="rotate(-8 120 67)">
-      <path d="M37 73c0-20 17-30 47-30h74c30 0 47 10 47 30S186 99 158 99H84c-28 0-47-6-47-26Z" fill="#be7941" stroke="#985e32" stroke-width="1.5"/>
-      <path d="M46 81c17 10 35 12 53 11h49c20 0 33-4 45-12" fill="none" stroke="#f0b575" stroke-width="3" stroke-linecap="round"/>
-      <path d="M47 64c0-18 14-25 35-25h76c24 0 41 8 41 25s-16 26-40 26H84c-23 0-37-9-37-26Z" fill="url(#${gradient})" stroke="${dark}" stroke-width="1.5"/>
-      <path d="M61 58c7-8 16-10 34-10h55" fill="none" stroke="#fff9e6" stroke-width="3" stroke-linecap="round" opacity=".42"/>
-      <path d="${DECORATIONS[decoration]}" ${decoration === "drizzle" ? `fill="none" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"` : `fill="${accent}"`}/>
+    <ellipse cx="121" cy="105" rx="${shape ? 51 : 77}" ry="8" fill="#573221" opacity=".14"/>
+    <g ${shape ? "" : 'transform="rotate(-8 120 67)"'}>
+      ${filling}
+      <path d="${DECORATIONS[decoration]}" ${lineDecor ? `fill="none" stroke="${accent}" stroke-width="3.3" stroke-linecap="round"` : `fill="${accent}"`}/>
     </g></svg>`;
 
-  if (!dessert.image) return visual;
+  return productImage(dessert, visual, mini);
+}
+
+function productImage(product, visual, mini = false) {
+  if (!product.image) return visual;
 
   const photo = document.createElement("img");
-  photo.src = dessert.image;
-  photo.alt = mini ? "" : dessert.name;
+  photo.src = product.image;
+  photo.alt = mini ? "" : product.name;
   if (!mini) photo.loading = "lazy";
   photo.dataset.fallback = visual;
   return photo.outerHTML;
@@ -216,16 +289,19 @@ function renderCatalog() {
   $("dessert-grid").innerHTML = DESSERTS.map((dessert) => {
     const hit = dessert.filters.includes("hit") ? '<span class="hit-label">Хит</span>' : "";
     const tags = dessert.tags.filter((tag) => tag !== "Хит").map((tag) => `<li>${tag}</li>`).join("");
-    const layers = [...dessert.layers, ["Заварное тесто", "#c48d52"]]
+    const layers = (dessert.kind === "eclair" ? [...dessert.layers, ["Заварное тесто", "#c48d52"]] : dessert.layers)
       .map(([name, color]) => `<li style="--layer-color:${color}">${name}</li>`).join("");
-    return `<article class="dessert-card" data-filters="${dessert.filters.join(" ")}">
+    return `<article class="dessert-card" data-filters="${[dessert.kind, ...dessert.filters].join(" ")}">
       <div class="dessert-visual" style="--visual:${dessert.art[0]}">${hit}${dessertArt(dessert, `card-${dessert.id}`)}</div>
       <div class="dessert-content">
         <h4>${dessert.name}</h4>
         <ul class="dessert-tags" aria-label="Вкус">${tags}</ul>
         <div class="dessert-action">
           <strong class="dessert-price">${price(dessert.price)}</strong>
+        </div>
+        <div class="dessert-buttons">
           <button type="button" class="add-dessert" data-add="${dessert.id}" aria-label="В бокс: ${dessert.name}">${icon("plus")} В бокс</button>
+          <button type="button" class="add-dessert add-loose" data-loose="${dessert.id}" aria-label="В корзину: ${dessert.name}">${icon("plus")} В корзину</button>
         </div>
         <button type="button" class="slice-toggle" aria-expanded="false" aria-controls="slice-${dessert.id}">В разрезе ${icon("chevron")}</button>
         <div class="slice-panel" id="slice-${dessert.id}" aria-hidden="true"><ul class="slice-layers">${layers}</ul></div>
@@ -241,39 +317,75 @@ function renderControls() {
     `<button type="button" data-value="${size}" aria-label="${size} десертов${percent ? `, скидка ${percent}%` : ""}">
       ${size} шт ${percent ? `<small>−${percent}%</small>` : ""}
     </button>`).join("");
+  $("box-modes").innerHTML = BOX_MODES.map(([id, name]) =>
+    `<button type="button" data-value="${id}">${name}</button>`).join("");
   $("corporate-sizes").innerHTML = Object.keys(CORPORATE_PRICING.boxes).map((size) =>
     `<button type="button" data-value="${size}" aria-label="${size} десертов">${size} шт</button>`).join("");
   $("ribbons").innerHTML = RIBBONS.map(({ name, color, ink }, index) =>
     `<button type="button" class="ribbon-choice" data-value="${index}" title="${name}" aria-label="${name}" style="--swatch:${color};--swatch-ink:${ink}">${icon("check")}</button>`).join("");
 }
 
+const DRINK_GARNISH = {
+  foam: '<path d="M108 43q12-12 24 0-5 5-12 9-7-4-12-9Z" fill="#fff5df" opacity=".8"/>',
+  lavender: '<path d="m151 35 17-17m-12 13 3-10m1 6 9-2" fill="none" stroke="#92769d" stroke-width="3" stroke-linecap="round"/>',
+  honey: '<path d="M101 41q9-6 18 0t18 0" fill="none" stroke="#a46337" stroke-width="2.5" stroke-linecap="round"/>',
+  cocoa: '<path d="m104 41 12-6 2 9Zm17 3 6-10 10 8Z" fill="#69453a"/>',
+  leaf: '<path d="M150 31q2-12 15-14-1 12-15 14Z" fill="#637b44"/>',
+  berries: '<g fill="#e49a3e"><circle cx="153" cy="33" r="5"/><circle cx="163" cy="37" r="5"/><circle cx="161" cy="27" r="4"/></g>',
+  lemon: '<path d="M146 34q11-14 25-2-8 12-25 2Z" fill="#f3d37e" stroke="#cea14c" stroke-width="1.5"/>',
+  marshmallow: '<g fill="#fff2e5" stroke="#dec4bd"><rect x="98" y="28" width="17" height="13" rx="3" transform="rotate(-12 105 35)"/><rect x="120" y="29" width="17" height="13" rx="3" transform="rotate(10 125 35)"/></g>'
+};
+
+function drinkArt(drink, instance) {
+  const [vessel, , tone, top, garnish] = drink.art;
+  const gradient = `drink-color-${instance}`;
+  const glass = vessel === "glass";
+  const tea = vessel === "tea";
+  const espresso = vessel === "espresso";
+  const rim = glass ? 34 : 43;
+  const body = glass
+    ? "M88 34h64l-7 69q-1 8-9 8h-32q-8 0-9-8Z"
+    : "M76 43h88l-5 34c-2 17-16 29-34 29h-10c-18 0-32-12-34-29Z";
+  const visual = `<svg viewBox="0 0 240 130" aria-hidden="true">
+    <defs><linearGradient id="${gradient}" x2="0" y2="1">
+      <stop stop-color="${top}"/><stop offset="${glass ? ".43" : ".17"}" stop-color="${tone}"/><stop offset="1" stop-color="${glass ? top : tone}"/>
+    </linearGradient></defs>
+    <g ${espresso ? 'transform="translate(36 33) scale(.7)"' : ""}>
+    <ellipse cx="121" cy="112" rx="${glass ? 45 : 63}" ry="8" fill="#573221" opacity=".16"/>
+    ${glass ? "" : '<ellipse cx="122" cy="105" rx="63" ry="10" fill="#fff6e8" stroke="#cfb49c"/><path d="M160 53h10c22 0 22 25-2 29l-11 1" fill="none" stroke="#c6a792" stroke-width="6"/>'}
+    <path d="${body}" fill="${glass || tea ? `url(#${gradient})` : "#fff3e0"}" stroke="#b89983" stroke-width="1.5"/>
+    <ellipse cx="120" cy="${rim}" rx="${glass ? 32 : 44}" ry="${glass ? 8 : 10}" fill="${top}" stroke="#c4a48a" stroke-width="1.6"/>
+    <ellipse cx="120" cy="${rim + 1}" rx="${glass ? 25 : 36}" ry="${glass ? 4 : 6}" fill="${garnish === "foam" ? top : tone}" opacity=".72"/>
+    <path d="${glass ? "M99 48l5 48" : "M89 60l3 14c2 8 6 13 12 16"}" fill="none" stroke="#fff9ee" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <g ${glass ? 'transform="translate(0 -8)"' : ""}>${DRINK_GARNISH[garnish] || ""}</g>
+    </g>
+  </svg>`;
+  return productImage(drink, visual);
+}
+
 function renderDrinkMenu() {
   for (const [group, drinks] of Object.entries(DRINKS)) {
-    $(`drink-${group}`).innerHTML = drinks.map(({ name, sizes, variants }, index) => {
-      const flavor = variants ? `<label>Вкус<select name="flavor">${variants.map((variant) => `<option>${variant}</option>`).join("")}</select></label>` : "";
-      const volume = sizes.length > 1 ? `<label>Объём<select name="size">${sizes.map(([ml, amount], size) =>
-        `<option value="${size}">${ml} мл · ${price(amount)}</option>`).join("")}</select></label>` : "";
+    $(`drink-${group}`).innerHTML = drinks.map((drink, index) => {
+      const { name, sizes, art } = drink;
+      const volume = sizes.length > 1 ? `<label class="sr-only" for="volume-${group}-${index}">Объём</label>
+        <select name="size" id="volume-${group}-${index}">${sizes.map(([ml], size) =>
+          `<option value="${size}">${ml} мл</option>`).join("")}</select>`
+        : `<span class="drink-volume">${sizes[0][0]} мл</span>`;
       const extras = DRINK_EXTRAS.map((extra) =>
-        `<label><input type="checkbox" name="extra" value="${extra.id}"><span>${extra.name} (+${price(extra.price)})</span></label>`).join("");
-      const minPrice = sizes[0][1];
-      const priceLabel = sizes.some(([, amount]) => amount !== minPrice) ? `от ${price(minPrice)}` : price(minPrice);
-      const variantLabel = variants?.map((variant) => variant.replace(/^(Раф|Латте|Чай) /, "")).join(" · ");
+        `<label><input type="checkbox" name="extra" value="${extra.id}"><span>${extra.label} <small>+${price(extra.price)}</small></span></label>`).join("");
 
-      return `<details class="drink-option" name="drink-options">
-        <summary>
-          <span><strong>${name}</strong><small>${variantLabel ? `${variantLabel} · ` : ""}${sizes.map(([ml]) => ml).join(" / ")} мл</small></span>
-          <span class="drink-base-price">${priceLabel}</span>${icon("chevron")}
-        </summary>
+      return `<article class="drink-card">
+        <div class="dessert-visual drink-visual" style="--visual:${art[1]}">${drinkArt(drink, `${group}-${index}`)}</div>
         <form class="drink-form" data-group="${group}" data-drink="${index}">
-          ${flavor}${volume}
-          <fieldset class="drink-extras"><legend class="field-label">Добавки</legend>${extras}</fieldset>
+          <h3>${name}</h3>
+          ${volume}
+          <fieldset class="drink-extras"><legend class="sr-only">Добавки</legend>${extras}</fieldset>
           <div class="drink-add">
-            <output class="drink-price" aria-label="Стоимость напитка">${price(minPrice)}</output>
-            <button type="submit" class="button button-primary">${icon("plus")} Добавить к заказу</button>
+            <output class="drink-price" aria-label="Стоимость напитка">${price(sizes[0][1])}</output>
+            <button type="submit" class="button button-primary">${icon("plus")} В корзину</button>
           </div>
-          <p class="drink-feedback" role="status"></p>
         </form>
-      </details>`;
+      </article>`;
     }).join("");
   }
 }
@@ -286,35 +398,9 @@ function chosenDrink(form) {
   const extras = DRINK_EXTRAS.filter((extra) => selectedExtras.includes(extra.id));
   const unitPrice = extras.reduce((total, extra) => total + extra.price, basePrice);
   return {
-    name: data.get("flavor") || name,
-    volume,
-    extras: extras.map((extra) => extra.name.toLowerCase()).join(", "),
-    unitPrice
+    kind: "drink", title: name, unitPrice,
+    details: [`Объём: ${volume} мл`, ...(extras.length ? [`Добавки: ${extras.map((extra) => extra.name.toLowerCase()).join(", ")}`] : [])]
   };
-}
-
-function drinksSubtotal() {
-  return state.drinks.reduce((sum, { unitPrice, quantity }) => sum + unitPrice * quantity, 0);
-}
-
-function drinkLabel({ name, volume, extras }) {
-  return `${name}, ${volume} мл${extras ? ` · ${extras}` : ""}`;
-}
-
-function updateDrinkCart() {
-  const cart = $("drink-cart-items");
-  const empty = state.drinks.length === 0;
-  cart.hidden = empty;
-  $("drinks-empty").hidden = !empty;
-  $("drinks-subtotal").hidden = empty;
-  cart.innerHTML = state.drinks.map((drink, index) => `<li>
-    <div><strong>${drink.name}</strong><small>${drink.volume} мл × ${drink.quantity}${drink.extras ? ` · ${drink.extras}` : ""}</small></div>
-    <span>${price(drink.unitPrice * drink.quantity)}</span>
-    <button type="button" class="drink-remove" data-remove-drink="${index}" aria-label="Убрать одну порцию: ${drinkLabel(drink)}">${icon("close")}</button>
-  </li>`).join("");
-  $("drinks-total").textContent = price(drinksSubtotal());
-  updateBoxTotals();
-  updateOrderSummary();
 }
 
 function wireDrinks() {
@@ -345,39 +431,16 @@ function wireDrinks() {
 
   $("drinks-menu").addEventListener("input", (event) => {
     const form = event.target.closest(".drink-form");
-    if (!form) return;
-    form.querySelector(".drink-price").value = price(chosenDrink(form).unitPrice);
-    form.querySelector(".drink-feedback").textContent = "";
+    if (form) form.querySelector(".drink-price").value = price(chosenDrink(form).unitPrice);
   });
-
   $("drinks-menu").addEventListener("submit", (event) => {
     event.preventDefault();
-    const form = event.target;
-    const drink = chosenDrink(form);
-    const existing = state.drinks.find((item) =>
-      item.name === drink.name && item.volume === drink.volume && item.extras === drink.extras);
-    if (existing) existing.quantity += 1;
-    else state.drinks.push({ ...drink, quantity: 1 });
-    updateDrinkCart();
-    form.querySelector(".drink-feedback").textContent = `Добавлено: ${drinkLabel(drink)}.`;
-  });
-
-  $("drink-cart-items").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-remove-drink]");
-    if (!button) return;
-    const index = Number(button.dataset.removeDrink);
-    const drink = state.drinks[index];
-    drink.quantity -= 1;
-    if (!drink.quantity) state.drinks.splice(index, 1);
-    updateDrinkCart();
-    const next = $("drink-cart-items").querySelectorAll("[data-remove-drink]")[Math.min(index, state.drinks.length - 1)];
-    (next || $("drinks-cart-title")).focus();
-    $("drink-status").textContent = `Убрана одна порция: ${drinkLabel(drink)}. Напитки всего: ${price(drinksSubtotal())}.`;
+    addToCart(chosenDrink(event.target));
   });
 }
 
-function mapUrl(service, address = BRAND) {
-  const query = encodeURIComponent(address === BRAND ? BRAND : `Барнаул, ${address}`);
+function mapUrl(service, address) {
+  const query = encodeURIComponent(`Барнаул, ${address}`);
   return service === "2gis" ? `https://2gis.ru/barnaul/search/${query}` : `https://yandex.ru/maps/197/barnaul/?text=${query}`;
 }
 
@@ -394,7 +457,6 @@ function renderBranches() {
         <a href="${mapUrl("yandex", address)}" target="_blank" rel="noopener noreferrer">Яндекс Карты ${icon("link")}</a>
       </div>` : ""}
     </div>`).join("");
-  document.querySelectorAll("[data-map]").forEach((link) => { link.href = mapUrl(link.dataset.map); });
 }
 
 function updateFilter() {
@@ -409,7 +471,7 @@ function giftQuote() {
   const complete = state.items.length === state.size;
   const percent = BOX_FORMATS[state.size].percent;
   const savings = complete ? Math.round(subtotal * percent / 100) : 0;
-  return { complete, percent, savings, total: subtotal - savings };
+  return { complete, savings, total: subtotal - savings };
 }
 
 function corporateQuote() {
@@ -417,48 +479,57 @@ function corporateQuote() {
   const logo = $("corporate-card").checked;
   const [, percent] = CORPORATE_PRICING.tiers.find(([threshold]) => count >= threshold);
   const desserts = CORPORATE_PRICING.boxes[state.corporateSize] * count;
-  const total = desserts - Math.round(desserts * percent / 100) + (logo ? count * CORPORATE_PRICING.cardPrice : 0);
-  return { count, logo, percent, total };
+  const savings = Math.round(desserts * percent / 100);
+  const total = desserts - savings + (logo ? count * CORPORATE_PRICING.cardPrice : 0);
+  return { count, logo, percent, savings, total };
+}
+
+const plurals = new Intl.PluralRules("ru");
+
+function boxComposition() {
+  const eclairs = state.items.filter(({ kind }) => kind === "eclair").length;
+  return { eclair: eclairs, mousse: state.items.length - eclairs };
+}
+
+function boxTitle() {
+  const { eclair, mousse } = boxComposition();
+  if (!eclair && !mousse) return "Ваш бокс";
+  if (!mousse) return `Бокс эклеров (${eclair} шт)`;
+  if (!eclair) return `Бокс корпусных десертов (${mousse} шт)`;
+  const eclairLabel = { one: "эклер", few: "эклера", many: "эклеров" }[plurals.select(eclair)];
+  const mousseLabel = mousse === 1 ? "корпусный" : "корпусных";
+  return `Бокс ассорти (${eclair} ${eclairLabel} + ${mousse} ${mousseLabel})`;
 }
 
 function boxFeedback(message = "") {
   $("box-feedback").textContent = message;
 }
 
-function updateBoxTotals() {
-  const { total, savings } = giftQuote();
-  const drinks = drinksSubtotal();
-  $("box-total").textContent = price(total + drinks);
-  $("mobile-total").textContent = price(total + drinks);
-  $("box-savings").hidden = !savings;
-  $("box-savings").textContent = savings ? `Скидка ${price(savings)}` : "";
-  $("box-drinks").hidden = !drinks;
-  $("box-drinks").textContent = drinks ? `Напитки: ${price(drinks)}` : "";
-}
-
 function updateBox() {
   const { columns } = BOX_FORMATS[state.size];
+  const { total, savings } = giftQuote();
   const count = state.items.length;
   const slots = $("box-slots");
   slots.style.setProperty("--columns", columns);
   slots.innerHTML = Array.from({ length: state.size }, (_, index) => {
     const dessert = state.items[index];
     if (!dessert) return `<li class="slot"><span class="sr-only">Свободная ячейка</span>${icon("plus")}</li>`;
-    return `<li class="slot filled" style="--visual:${dessert.art[0]}">
+    return `<li class="slot filled" data-kind="${dessert.kind}" style="--visual:${dessert.art[0]}">
       <span class="slot-art">${dessertArt(dessert, `slot-${index}`, true)}</span>
       <span class="slot-name" title="${dessert.name}">${dessert.name.replace(/^Эклер /, "")}</span>
       <button type="button" class="remove-dessert" data-remove="${index}" aria-label="Убрать: ${dessert.name}">${icon("close")}</button>
     </li>`;
   }).join("");
   setPressed($("box-sizes"), state.size);
-  $("header-count").textContent = count;
-  $("box-count").textContent = `${count} из ${state.size} десертов`;
-  $("mobile-count").textContent = `Бокс: ${count} из ${state.size}`;
-  updateBoxTotals();
+  setPressed($("box-modes"), state.mode);
+  $("box-title").textContent = boxTitle();
+  $("box-count").textContent = `${count} из ${state.size}`;
+  $("box-total").textContent = price(total);
+  $("box-savings").hidden = !savings;
+  $("box-savings").textContent = savings ? `Скидка ${price(savings)}` : "";
   $("clear-box").disabled = count === 0;
   $("fill-hits").disabled = count === state.size;
   boxFeedback();
-  updateOrderSummary();
 }
 
 function updateRibbon() {
@@ -466,7 +537,6 @@ function updateRibbon() {
   setPressed($("ribbons"), state.ribbon);
   $("box").style.setProperty("--ribbon", ribbon.color);
   $("ribbon-name").textContent = ribbon.name;
-  updateOrderSummary();
 }
 
 function updateCorporate() {
@@ -475,71 +545,111 @@ function updateCorporate() {
   $("quantity-output").value = count;
   $("corporate-total").textContent = price(total);
   $("corporate-discount").textContent = percent ? `Объёмная скидка −${percent}%` : "Скидка от 10 коробок";
-  updateOrderSummary();
 }
 
-function giftLines({ savings }) {
-  const quantities = new Map();
-  state.items.forEach(({ name }) => quantities.set(name, (quantities.get(name) || 0) + 1));
-  const flavors = [...quantities].map(([name, count]) => `${name} × ${count}`);
-  return [
-    `Подарочный бокс на ${state.size} десертов`,
-    flavors.length ? `Состав: ${flavors.join(", ")}` : "Десерты ещё не выбраны",
-    `Лента: ${RIBBONS[state.ribbon].name.toLowerCase()}`,
-    `Открытка: ${$("greeting").value.trim() || "без подписи"}`,
-    ...(savings ? [`Скидка: ${price(savings)}`] : [])
-  ];
-}
-
-function corporateLines({ count, logo, percent }) {
-  return [
-    "Праздничные и корпоративные наборы",
-    `Коробок: ${count} · десертов в каждой: ${state.corporateSize}`,
-    `Открытка с логотипом: ${logo ? "да" : "нет"}`,
-    ...(percent ? [`Объёмная скидка: ${percent}%`] : [])
-  ];
-}
-
-function orderLines() {
-  const corporate = state.orderType === "corporate";
-  const quote = corporate ? corporateQuote() : giftQuote();
-  const lines = corporate ? corporateLines(quote) : giftLines(quote);
-  const subtotal = drinksSubtotal();
-  if (subtotal) {
-    lines.push(`${corporate ? "Бюджет наборов" : "Стоимость бокса"}: ${price(quote.total)}`, "Напитки:");
-    state.drinks.forEach((drink) => {
-      lines.push(`- ${drinkLabel(drink)} × ${drink.quantity} — ${price(drink.unitPrice * drink.quantity)}`);
-    });
-    lines.push(`Напитки всего: ${price(subtotal)}`);
-  }
-  lines.push(`${corporate ? "Ориентировочный бюджет" : "Итого"}: ${price(quote.total + subtotal)}`);
-  return lines;
+function cartQuote() {
+  const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+  const total = state.cart.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
+  const savings = state.cart.reduce((sum, item) => sum + item.quantity * item.savings, 0);
+  const approximate = state.cart.some((item) => item.kind === "corporate");
+  return { count, total, savings, approximate };
 }
 
 function updateOrderSummary() {
   const summary = $("order-summary");
-  const [heading, ...lines] = orderLines();
-  const title = document.createElement("strong");
-  const details = document.createElement("p");
-  title.textContent = heading;
-  details.textContent = lines.join("\n");
-  summary.replaceChildren(title, details);
-
-  if (state.orderType === "box" && !giftQuote().complete) {
+  const { count, total, savings, approximate } = cartQuote();
+  if (!count) {
+    const message = document.createElement("p");
+    message.textContent = "Добавьте товары в корзину, чтобы оформить предзаказ.";
     const link = document.createElement("a");
     link.href = "#builder";
-    link.textContent = `Добавить десерты (${state.items.length} из ${state.size})`;
-    summary.append(link);
+    link.textContent = "К десертам и боксам";
+    summary.replaceChildren(message, link);
+    return;
   }
+
+  const list = document.createElement("ul");
+  for (const item of state.cart) {
+    const line = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = `${item.title} × ${item.quantity} · ${price(item.unitPrice * item.quantity)}`;
+    line.append(title);
+    if (item.details.length) {
+      const details = document.createElement("p");
+      details.textContent = item.details.join("\n");
+      line.append(details);
+    }
+    list.append(line);
+  }
+
+  const amount = document.createElement("strong");
+  amount.textContent = `${approximate ? "Ориентировочный итог" : "Итого"}: ${price(total)}`;
+  const edit = document.createElement("button");
+  edit.className = "text-button";
+  edit.type = "button";
+  edit.dataset.openCart = "";
+  edit.setAttribute("aria-haspopup", "dialog");
+  edit.textContent = "Изменить корзину";
+  summary.replaceChildren(list);
+  if (savings) {
+    const discount = document.createElement("p");
+    discount.textContent = `Скидка на наборы: ${price(savings)}`;
+    summary.append(discount);
+  }
+  summary.append(amount, edit);
 }
 
-function chooseOrderType(type) {
-  state.orderType = type;
-  $("order-form").querySelectorAll("[data-order-type]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.orderType === type));
-  });
-  orderFeedback();
+function cartItemRow(item, index) {
+  const row = document.createElement("li");
+  row.className = "cart-item";
+  row.innerHTML = `<div class="cart-item-heading"><strong></strong><span>${price(item.unitPrice * item.quantity)}</span></div>
+    <p class="cart-item-details"></p>
+    <div class="cart-item-actions">
+      <div class="cart-stepper">
+        <button type="button" data-cart-action="decrease" data-cart-index="${index}">${icon("minus")}</button>
+        <span>${item.quantity}</span>
+        <button type="button" data-cart-action="increase" data-cart-index="${index}">${icon("plus")}</button>
+      </div>
+      <button type="button" class="cart-remove" data-cart-action="remove" data-cart-index="${index}">${icon("close")}</button>
+    </div>`;
+  row.querySelector("strong").textContent = item.title;
+  const details = row.querySelector(".cart-item-details");
+  details.textContent = item.details.join("\n");
+  details.hidden = !item.details.length;
+  const labels = { decrease: "Уменьшить количество", increase: "Увеличить количество", remove: "Удалить" };
+  row.querySelectorAll("button").forEach((button) => button.setAttribute("aria-label", `${labels[button.dataset.cartAction]}: ${item.title}`));
+  return row;
+}
+
+function updateCart() {
+  const { count, total, savings, approximate } = cartQuote();
+  const formatted = price(total);
+  const label = { one: "позиция", few: "позиции", many: "позиций" }[plurals.select(count)];
+  $("header-count").textContent = count;
+  $("header-total").textContent = formatted;
+  $("bar-count").textContent = `${count} ${label}`;
+  $("bar-total").textContent = formatted;
+  $("cart-bar").hidden = !count;
+  document.body.classList.toggle("has-cart", Boolean(count));
+  $("cart-empty").hidden = Boolean(count);
+  $("cart-footer").hidden = !count;
+  $("cart-items").hidden = !count;
+  $("cart-items").replaceChildren(...state.cart.map(cartItemRow));
+  $("cart-total-label").textContent = approximate ? "Ориентировочный итог" : "Итого";
+  $("cart-total").textContent = formatted;
+  $("cart-savings").hidden = !savings;
+  $("cart-savings").textContent = savings ? `Скидка на наборы ${price(savings)}` : "";
   updateOrderSummary();
+}
+
+function addToCart({ kind, title, unitPrice, details = [], savings = 0 }) {
+  const key = JSON.stringify([kind, title, unitPrice, details, savings]);
+  const existing = state.cart.find((item) => item.key === key);
+  if (existing) existing.quantity += 1;
+  else state.cart.push({ key, kind, title, unitPrice, details, savings, quantity: 1 });
+  updateCart();
+  orderFeedback();
+  $("cart-status").textContent = `Добавлено: ${title}. Сумма корзины: ${$("header-total").textContent}.`;
 }
 
 function goTo(element) {
@@ -547,14 +657,56 @@ function goTo(element) {
   element.scrollIntoView({ block: "start" });
 }
 
-function checkoutBox() {
-  if (!giftQuote().complete) {
-    boxFeedback("Добавьте десерты во все ячейки перед предзаказом.");
-    goTo($("box"));
+function wireCart() {
+  const dialog = $("cart");
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-open-cart]") && !dialog.open) dialog.showModal();
+  });
+  $("cart-items").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-cart-action]");
+    if (!button) return;
+    const index = Number(button.dataset.cartIndex);
+    const action = button.dataset.cartAction;
+    const item = state.cart[index];
+    if (action === "increase") item.quantity += 1;
+    else if (action === "decrease") item.quantity -= 1;
+
+    const removed = action === "remove" || item.quantity === 0;
+    if (removed) state.cart.splice(index, 1);
+    updateCart();
+    $("cart-status").textContent = `Позиций в корзине: ${$("header-count").textContent}. Сумма: ${$("cart-total").textContent}.`;
+    const nextIndex = Math.min(index, state.cart.length - 1);
+    const next = $("cart-items").querySelector(`[data-cart-index="${nextIndex}"][data-cart-action="${action}"]`);
+    (next || dialog.querySelector(".dialog-close")).focus({ preventScroll: true });
+  });
+  $("cart-checkout").addEventListener("click", () => {
+    dialog.close();
+    goTo($("order"));
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dialog.close();
+  });
+}
+
+function addGiftBox() {
+  const { complete, total, savings } = giftQuote();
+  if (!complete) {
+    boxFeedback("Добавьте десерты во все ячейки.");
     return;
   }
-  chooseOrderType("box");
-  goTo($("order"));
+  const flavors = new Map();
+  state.items.forEach(({ name }) => flavors.set(name, (flavors.get(name) || 0) + 1));
+  const composition = [...flavors].sort(([first], [second]) => first.localeCompare(second, "ru"))
+    .map(([name, count]) => `${name} × ${count}`);
+  addToCart({
+    kind: "box", title: boxTitle(), unitPrice: total, savings,
+    details: [
+      `Вкусы: ${composition.join(", ")}`,
+      `Лента: ${RIBBONS[state.ribbon].name.toLowerCase()}`,
+      `Открытка: ${$("greeting").value.trim() || "без подписи"}`
+    ]
+  });
+  boxFeedback("Бокс добавлен в корзину.");
 }
 
 function orderFeedback(message = "") {
@@ -569,10 +721,18 @@ function watchGroup(id, handle) {
   });
 }
 
-function updateMobileBar() {
-  const header = document.querySelector(".site-header").offsetHeight;
-  $("mobile-bar").hidden = $("builder").getBoundingClientRect().top > header + 50
-    || $("branches").getBoundingClientRect().top < window.innerHeight * .72;
+function fillBox() {
+  const hits = DESSERTS.filter(({ filters }) => filters.includes("hit"));
+  while (state.items.length < state.size) {
+    const counts = boxComposition();
+    const kind = state.mode === "mix" ? (counts.eclair <= counts.mousse ? "eclair" : "mousse") : state.mode;
+    const favorites = hits.filter((dessert) => dessert.kind === kind);
+    const uses = (dessert) => state.items.filter((item) => item === dessert).length;
+    const next = favorites.reduce((leastUsed, favorite) => uses(favorite) < uses(leastUsed) ? favorite : leastUsed);
+    state.items.push(next);
+  }
+  updateBox();
+  $("add-box").focus({ preventScroll: true });
 }
 
 function wireBuilder() {
@@ -580,7 +740,12 @@ function wireBuilder() {
     state.filter = filter;
     updateFilter();
   });
-
+  watchGroup("box-modes", (mode) => {
+    state.mode = mode;
+    state.filter = mode === "mix" ? "all" : mode;
+    setPressed($("box-modes"), mode);
+    updateFilter();
+  });
   watchGroup("box-sizes", (value) => {
     state.size = Number(value);
     const removed = Math.max(0, state.items.length - state.size);
@@ -588,13 +753,19 @@ function wireBuilder() {
     updateBox();
     if (removed) boxFeedback(`Новая коробка меньше. Убрано десертов: ${removed}.`);
   });
-
   watchGroup("ribbons", (value) => {
     state.ribbon = Number(value);
     updateRibbon();
   });
 
   $("dessert-grid").addEventListener("click", (event) => {
+    const loose = event.target.closest("[data-loose]");
+    if (loose) {
+      const dessert = DESSERTS.find(({ id }) => id === loose.dataset.loose);
+      addToCart({ kind: "dessert", title: dessert.name, unitPrice: dessert.price });
+      return;
+    }
+
     const add = event.target.closest("[data-add]");
     if (add) {
       if (state.items.length === state.size) {
@@ -602,7 +773,11 @@ function wireBuilder() {
         goTo($("box"));
         return;
       }
-      state.items.push(DESSERTS.find(({ id }) => id === add.dataset.add));
+      const dessert = DESSERTS.find(({ id }) => id === add.dataset.add);
+      if (state.mode !== "mix" && (state.mode !== dessert.kind || state.items.some((item) => item.kind !== dessert.kind))) {
+        state.mode = "mix";
+      }
+      state.items.push(dessert);
       updateBox();
       return;
     }
@@ -631,30 +806,11 @@ function wireBuilder() {
     updateBox();
     $("fill-hits").focus({ preventScroll: true });
   });
-
-  $("fill-hits").addEventListener("click", () => {
-    const favorites = DESSERTS.filter(({ filters }) => filters.includes("hit"));
-    const remaining = state.size - state.items.length;
-    for (let index = 0; index < remaining; index += 1) {
-      const next = favorites.reduce((leastUsed, favorite) => {
-        const uses = (dessert) => state.items.filter((item) => item === dessert).length;
-        return uses(favorite) < uses(leastUsed) ? favorite : leastUsed;
-      }, favorites[0]);
-      state.items.push(next);
-    }
-    updateBox();
-    $("box-checkout").focus({ preventScroll: true });
-  });
-
+  $("fill-hits").addEventListener("click", fillBox);
   $("greeting").addEventListener("input", (event) => {
     $("postcard-text").textContent = event.target.value.trim() || "Здесь будет ваше поздравление";
-    updateOrderSummary();
   });
-
-  $("box-checkout").addEventListener("click", checkoutBox);
-  $("mobile-checkout").addEventListener("click", checkoutBox);
-  window.addEventListener("scroll", updateMobileBar, { passive: true });
-  window.addEventListener("resize", updateMobileBar);
+  $("add-box").addEventListener("click", addGiftBox);
 }
 
 function wireCorporate() {
@@ -664,9 +820,16 @@ function wireCorporate() {
   });
   $("corporate-quantity").addEventListener("input", updateCorporate);
   $("corporate-card").addEventListener("change", updateCorporate);
-  $("corporate-checkout").addEventListener("click", () => {
-    chooseOrderType("corporate");
-    goTo($("order"));
+  $("add-corporate").addEventListener("click", () => {
+    const { count, logo, percent, savings, total } = corporateQuote();
+    addToCart({
+      kind: "corporate", title: "Корпоративные наборы", unitPrice: total, savings,
+      details: [
+        `Коробок в расчёте: ${count} · десертов в каждой: ${state.corporateSize}`,
+        `Открытка с логотипом: ${logo ? "да" : "нет"}`,
+        ...(percent ? [`Объёмная скидка: ${percent}%`] : [])
+      ]
+    });
   });
 }
 
@@ -759,8 +922,13 @@ function applyPickupBounds() {
 function orderText(data) {
   const branch = BRANCHES[state.branch];
   const place = branch.address ? `Самовывоз: Барнаул, ${branch.address}` : `Доставка: Барнаул, ${data.get("address").trim()}`;
+  const { total, savings, approximate } = cartQuote();
+  const items = state.cart.map((item) =>
+    [`${item.title} × ${item.quantity} — ${price(item.unitPrice * item.quantity)}`, ...item.details].join("\n")).join("\n\n");
   return [
-    `Предзаказ · ${BRAND}`, "", ...orderLines(), "", place,
+    `Предзаказ · ${BRAND}`, "", items, "",
+    ...(savings ? [`Скидка на наборы: ${price(savings)}`] : []),
+    `${approximate ? "Ориентировочный итог" : "Итого"}: ${price(total)}`, "", place,
     `Дата и время: ${data.get("date").split("-").reverse().join(".")} в ${data.get("time")}`,
     `Имя: ${data.get("customer").trim()}`, `Телефон: ${data.get("phone")}`, `Способ связи: ${data.get("contact")}`
   ].join("\n");
@@ -778,9 +946,6 @@ function wireOrder() {
     orderFeedback();
   });
 
-  form.querySelectorAll("[data-order-type]").forEach((button) => {
-    button.addEventListener("click", () => chooseOrderType(button.dataset.orderType));
-  });
   form.addEventListener("input", (event) => {
     orderFeedback();
     if (event.target.name === "customer" || event.target.name === "address") event.target.setCustomValidity("");
@@ -791,8 +956,8 @@ function wireOrder() {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     applyPickupBounds();
-    if (state.orderType === "box" && !giftQuote().complete) {
-      orderFeedback("Сначала заполните все ячейки подарочного бокса.");
+    if (!state.cart.length) {
+      orderFeedback("Добавьте товары в корзину перед оформлением.");
       return;
     }
     for (const field of [form.elements.customer, $("delivery-address")]) {
@@ -854,11 +1019,12 @@ updateFilter();
 updateBox();
 updateRibbon();
 updateCorporate();
+updateCart();
 applyPickupBounds();
-updateMobileBar();
 wireBuilder();
 wireDrinks();
 wireCorporate();
+wireCart();
 wirePhone();
 wireOrder();
 wireMenu();
