@@ -356,6 +356,27 @@ dialog::backdrop { background: rgb(0 0 0 / 77%); }
   .work-arrow { width: 36px; height: 36px; }
 }
 
+@media (max-width: 768px) {
+  .contacts-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; border-top: 0; }
+  .contacts-grid .contact {
+    padding: 16px;
+    border: 1px solid var(--line-strong);
+    border-left-color: var(--accent);
+    background: var(--control);
+  }
+  .contacts-grid a.contact-value {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: clamp(1.3rem, 4vw, 1.65rem);
+    white-space: nowrap;
+  }
+  .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .contact-links a { width: 100%; justify-content: center; text-align: center; }
+  .contact-links > :only-child { grid-column: 1 / -1; }
+  .contact-section .copyright { margin-top: 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
