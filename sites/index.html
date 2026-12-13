@@ -1,82 +1,327 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Портфолио одностраничных сайтов для локального бизнеса.">
-  <title>Портфолио</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d2223'/%3E%3Cpath d='M16 19h32v24H16zM16 26h32' fill='none' stroke='%23f8f5f0' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: #f7f4ee; color: #2d2223; font: 16px/1.6 system-ui, sans-serif; }
-    main { width: min(calc(100% - 36px), 1120px); margin-inline: auto; padding-block: clamp(45px, 8vw, 100px); }
-    h1, h2, p { margin: 0; }
-    h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.05; letter-spacing: -.04em; }
-    h1 { font-size: clamp(48px, 8vw, 94px); }
-    h2 { font-size: 41px; }
-    header p { margin-top: 12px; color: #625655; }
-    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr)); gap: 20px; margin-top: 35px; }
-    .project { display: block; overflow: hidden; border: 1px solid #ded3ca; border-radius: 9px; background: #fffdfa; color: inherit; text-decoration: none; }
-    .project:focus-visible { outline: 2px solid #6d3d44; outline-offset: 4px; }
-    .preview { overflow: hidden; aspect-ratio: 1.65; background: #b7a08e; }
-    .preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 43%; transition: transform .25s ease; }
-    .project:hover img { transform: scale(1.035); }
-    .project-copy { padding: 22px; }
-    .project-copy p { margin-block: 8px 16px; color: #625655; }
-    .project-action { display: inline-flex; align-items: center; gap: 8px; color: #6d3d44; font-weight: 700; }
-    .project:hover .project-action { text-decoration: underline; }
-    .project-action svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .project-cleaning { border-color: #cbd9ce; }
-    .project-cleaning .preview { position: relative; background: #e0eade; }
-    .project-cleaning .preview img { position: absolute; inset: 0; object-position: center 58%; }
-    .project-cleaning .preview img + img { clip-path: inset(0 53% 0 0); }
-    .project-cleaning .preview::after { position: absolute; inset: 0 auto 0 47%; width: 2px; content: ""; background: #fff; pointer-events: none; }
-    .project-cleaning .project-action { color: #0f4c3a; }
-    .project-tag { display: inline-block; margin-bottom: 8px; padding: 3px 8px; border-radius: 6px; background: #e6f0df; color: #0f4c3a; font-size: 12px; font-weight: 700; }
-    @media (prefers-reduced-motion: reduce) { .preview img { transition: none; } }
-  </style>
+  <meta name="description" content="Карелин Никита — разработка сайтов для бизнеса. Проверьте живые проекты с онлайн-записью, калькуляторами и симуляторами и выберите формат разработки.">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Карелин Никита (Enthusiast1c) — разработка сайтов">
+  <meta property="og:description" content="Четыре живых сайта, разбор их механик и форматы разработки для бизнеса.">
+  <title>Enthusiast1c — Карелин Никита, разработка сайтов</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%237c3aed'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m14 13-7 7 7 7m12-14 7 7-7 7m-4-17-4 20'/%3E%3C/svg%3E">
+  <script>
+    try {
+      if (localStorage.getItem("showcase-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./showcase-assets/style.css">
+  <script src="./showcase-assets/script.js" defer></script>
 </head>
-<body>
-  <main>
-    <header><h1>Портфолио</h1><p>Примеры сайтов для бизнеса</p></header>
-    <div class="projects">
-      <a class="project" href="./beauty-salon/">
-        <div class="preview"><img src="./beauty-salon/assets/forma-hero.webp" width="960" height="1200" alt=""></div>
-        <div class="project-copy">
-          <h2>FORMA</h2>
-          <p>Салон красоты в Барнауле с прайсом и конструктором онлайн-записи.</p>
-          <span class="project-action">Открыть сайт <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-        </div>
+<body id="top">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4m-4 0h8"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.1 15.1A8.8 8.8 0 0 1 8.9 3.9 8.8 8.8 0 1 0 20.1 15.1Z"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4m-7-8h6m-3-3v6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h4m4 0h8M4 12h9m4 0h3M4 18h2m4 0h10M8 4v4m9 2v4m-7 2v4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m3 10 17-6c1-.4 1.5.2 1.3 1.3l-2.8 14c-.2 1-1 1.3-1.8.7l-4.6-3.5-2.2 2c-.3.3-.6.5-1.1.5l.4-5.3 8-7-9.8 5.9-4.2-1.2c-1-.3-1-1.1-.2-1.4Z"/></symbol>
+    <symbol id="i-vk" viewBox="0 0 24 24"><path d="M21.4 17.8h-2.6c-1 0-1.3-.8-3.1-2.6-1.5-1.4-2-1.6-2.4-1.6-.4 0-.6.2-.6.8v2.4c0 .7-.2 1-1.9 1-2.8 0-6-1.7-8.2-4.9C.9 10.4.4 8.6.4 8.2c0-.4.2-.6.8-.6h2.6c.6 0 .9.3 1.1.9 1.3 3.7 3.4 6.9 4.3 6.9.4 0 .5-.2.5-.9v-3.8c-.1-1.8-1-2-1-2.6 0-.2.2-.5.6-.5h4c.5 0 .7.3.7.9v5.1c0 .5.2.7.4.7.4 0 .7-.2 1.3-.8 2-2.2 3.4-5.6 3.4-5.6.2-.4.4-.7 1.1-.7h2.5c.8 0 1 .4.8 1-.3 1.2-3.5 5.7-3.5 5.7-.3.4-.4.6 0 1.1.3.4 1.2 1.2 1.8 1.9.5.6 1.4 1.9-.4 1.9Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+        <span><strong>Enthusiast<span class="accent">1</span>c</strong><small>Карелин Никита · WEB DEV</small></span>
       </a>
-      <a class="project" href="./tattoo-studio/">
-        <div class="preview"><img src="./tattoo-studio/assets/hero.webp" width="1200" height="800" alt=""></div>
-        <div class="project-copy">
-          <h2>СЛОЙ</h2>
-          <p>Тату-студия в Барнауле с галереей работ, калькулятором стоимости и записью к мастеру.</p>
-          <span class="project-action">Открыть сайт <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-        </div>
-      </a>
-      <a class="project project-cleaning" href="./cleaning/">
-        <div class="preview">
-          <img src="./cleaning/assets/sofa.webp" width="1440" height="960" alt="">
-          <img src="./cleaning/assets/sofa-before.webp" width="1440" height="960" alt="">
-        </div>
-        <div class="project-copy">
-          <span class="project-tag">Химчистка</span>
-          <h2>Чистый Дом</h2>
-          <p>До / После на первом экране, каталог с корзиной и интерактивный гид по пятнам.</p>
-          <span class="project-action">Открыть сайт <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-        </div>
-      </a>
-      <a class="project" href="./ceilings/">
-        <div class="preview"><img src="./ceilings/assets/simulator.webp" width="1440" height="960" alt=""></div>
-        <div class="project-copy">
-          <h2>Линия Света</h2>
-          <p>Потолочные системы в Барнауле с симулятором света, разрезами и калькулятором сметы.</p>
-          <span class="project-action">Открыть сайт <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-        </div>
-      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#showroom">Шоурум</a>
+        <a href="#approach">Подход</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="button button-accent header-action" href="#contacts">Обсудить задачу <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Включить тёмную тему" hidden>
+        <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <details class="site-menu">
+        <summary aria-label="Меню"><svg class="icon menu-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon menu-close" aria-hidden="true"><use href="#i-close"/></svg></summary>
+        <nav aria-label="Мобильная навигация">
+          <a href="#showroom">Шоурум</a>
+          <a href="#approach">Подход</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </details>
     </div>
+  </header>
+
+  <main id="main">
+    <section class="showcase" id="showroom" aria-labelledby="hero-title">
+      <canvas class="blueprint" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="hero">
+          <p class="eyebrow"><span class="marker"></span> Портфолио <span class="eyebrow-divider">/</span> Интерактивный шоурум</p>
+          <h1 id="hero-title">Сайты, которые можно<br> проверить в&nbsp;деле</h1>
+          <div class="hero-meta">
+            <p>Проверьте запись, соберите заказ или рассчитайте смету. Посмотрите, как сайт ведёт клиента к&nbsp;заявке.</p>
+            <p class="coordinates" aria-hidden="true"><svg class="icon"><use href="#i-crosshair"/></svg> <span id="coordinates">GRID // ШАГ 32 PX</span></p>
+          </div>
+        </div>
+
+        <div class="showroom">
+          <div class="project-rail">
+            <p class="rail-heading"><span class="marker"></span> Проекты <span class="rail-status">LIVE</span></p>
+            <div class="project-tabs">
+              <a class="project-tab" id="tab-beauty" href="./beauty-salon/" data-project="beauty">
+                <span class="tab-index">01</span>
+                <span class="tab-copy">
+                  <strong class="tab-name">FORMA · Салон красоты</strong>
+                  <span class="tab-task">Онлайн-запись и прайс</span>
+                  <span class="tab-tags"><span>#запись</span><span>#расчёт-времени</span><span>#карты</span></span>
+                </span>
+                <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="project-tab" id="tab-tattoo" href="./tattoo-studio/" data-project="tattoo">
+                <span class="tab-index">02</span>
+                <span class="tab-copy">
+                  <strong class="tab-name">СЛОЙ · Тату-студия</strong>
+                  <span class="tab-task">Галерея и калькулятор</span>
+                  <span class="tab-tags"><span>#фильтры</span><span>#связка-мастер-стиль</span><span>#лайтбокс</span></span>
+                </span>
+                <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="project-tab" id="tab-cleaning" href="./cleaning/" data-project="cleaning">
+                <span class="tab-index">03</span>
+                <span class="tab-copy">
+                  <strong class="tab-name">Чистый Дом · Химчистка</strong>
+                  <span class="tab-task">До/После и корзина</span>
+                  <span class="tab-tags"><span>#слайдер-до-после</span><span>#корзина</span><span>#гид-по-пятнам</span></span>
+                </span>
+                <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="project-tab" id="tab-ceilings" href="./ceilings/" data-project="ceilings">
+                <span class="tab-index">04</span>
+                <span class="tab-copy">
+                  <strong class="tab-name">Линия Света · Потолки</strong>
+                  <span class="tab-task">Симулятор и смета</span>
+                  <span class="tab-tags"><span>#симулятор-света</span><span>#svg-чертёж</span><span>#смета</span></span>
+                </span>
+                <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="preview" id="project-preview">
+            <div class="preview-toolbar">
+              <div class="device-controls" role="group" aria-label="Размер предпросмотра">
+                <button type="button" class="device-button" data-device="desktop" aria-pressed="true" aria-controls="live-stage"><svg class="icon" aria-hidden="true"><use href="#i-desktop"/></svg> ПК</button>
+                <button type="button" class="device-button" data-device="phone" aria-pressed="false" aria-controls="live-stage"><svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg> Телефон</button>
+              </div>
+              <button type="button" class="xray-switch" role="switch" aria-label="Как это продаёт" aria-checked="false" aria-controls="xray-panel">
+                <span aria-hidden="true">Живой сайт</span><span class="switch-track" aria-hidden="true"></span><span aria-hidden="true">Как это продаёт</span>
+              </button>
+              <a class="fullscreen-link" data-open-project href="./beauty-salon/" target="_blank" rel="noopener">Открыть на весь экран <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+
+            <div class="preview-stage">
+              <div class="live-stage" id="live-stage">
+                <div class="device-shell">
+                  <div class="device-screen">
+                    <iframe id="site-frame" title="Живой сайт FORMA"></iframe>
+                  </div>
+                </div>
+              </div>
+              <article class="mobile-project">
+                <img id="project-image" src="./beauty-salon/assets/forma-hero.webp" alt="Вечерняя укладка в салоне FORMA" width="960" height="1200">
+                <div class="mobile-project-copy">
+                  <p class="project-category" id="project-category">Салон красоты</p>
+                  <h2 id="project-name">FORMA</h2>
+                  <p id="project-summary">Выберите услуги, проверьте сумму и длительность визита, затем запишитесь на удобное время.</p>
+                  <a class="button button-accent mobile-open" data-open-project href="./beauty-salon/" target="_blank" rel="noopener">Открыть живой сайт <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                </div>
+              </article>
+              <div class="xray-panel" id="xray-panel" inert>
+                <div class="xray-clip">
+                  <div class="xray-content">
+                    <p class="xray-label"><svg class="icon" aria-hidden="true"><use href="#i-crosshair"/></svg> <span id="xray-label"></span></p>
+                    <h2 id="xray-title"></h2>
+                    <ol class="xray-mechanics" id="xray-mechanics"></ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-status" aria-hidden="true">
+              <span><span class="marker"></span><span id="project-path">./beauty-salon/</span></span>
+              <span id="frame-width"></span>
+            </div>
+          </div>
+          <div class="rail-action">
+            <a class="button button-rail" id="similar-project" href="#contacts">Хочу похожее решение <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach section-dark" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="marker"></span> Подход</p>
+        <h2 class="section-title" id="approach-title">Почему такой формат работает</h2>
+        <div class="approach-grid">
+          <article class="profile-card">
+            <div>
+              <p class="profile-kicker"><span class="marker"></span> Кто делает</p>
+              <h3>Карелин Никита</h3>
+              <dl class="profile-specs">
+                <div><dt>Специальность</dt><dd>Программная инженерия</dd></div>
+                <div><dt>Возраст</dt><dd>22 года</dd></div>
+              </dl>
+              <p class="profile-text">У меня профильное образование по программной инженерии. Проектирую быстрые интерфейсы с нуля, без тяжёлых конструкторов. Веду проект от идеи до запуска и подбираю механику под конкретную задачу бизнеса.</p>
+            </div>
+            <div class="profile-footer">
+              <p class="profile-status"><span>Открыт к&nbsp;проектам · Работаю напрямую, без&nbsp;посредников</span></p>
+              <h4 id="profile-stack-title">Стек и навыки</h4>
+              <ul class="profile-stack" aria-labelledby="profile-stack-title">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>Vanilla JS</li>
+                <li>UI/UX</li>
+                <li>Адаптив</li>
+              </ul>
+            </div>
+          </article>
+          <article class="approach-card">
+            <div class="card-index"><span>01</span><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div>
+            <h3>Чистый код без&nbsp;конструкторов</h3>
+            <p>Лёгкие страницы быстро открываются даже при слабом мобильном интернете. Разметку, стили и скрипты можно редактировать напрямую.</p>
+          </article>
+          <article class="approach-card">
+            <div class="card-index"><span>02</span><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></div>
+            <h3>Интерактив под&nbsp;реальную задачу</h3>
+            <p>Клиент может сам посчитать цену, собрать заказ или выбрать время. В заявке уже будут детали, нужные для разговора.</p>
+          </article>
+          <article class="approach-card">
+            <div class="card-index"><span>03</span><svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg></div>
+            <h3>Удобно с&nbsp;телефона</h3>
+            <p>Проверяю сценарии на узких экранах. Позвонить, написать или построить маршрут в&nbsp;2ГИС и&nbsp;Яндекс Картах можно в одно касание.</p>
+          </article>
+          <article class="approach-card">
+            <div class="card-index"><span>04</span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+            <h3>Быстрый запуск под&nbsp;ключ</h3>
+            <p>Согласуем структуру до вёрстки. Простой сайт можно запустить за&nbsp;несколько дней, а после запуска у вас останутся все файлы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="marker"></span> Разработка</p>
+        <h2 class="section-title" id="pricing-title">Форматы и тарифы</h2>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-meta"><span class="price-index">01 //</span><span class="price-duration">2–3 дня</span></div>
+            <h3>Базовый</h3>
+            <p class="price"><small>от</small> 4&nbsp;000&nbsp;₽</p>
+            <p class="price-description">Для быстрого запуска и&nbsp;упаковки услуг.</p>
+            <ul>
+              <li>Уникальный дизайн под специфику вашего бизнеса, без шаблонов</li>
+              <li>Полная адаптация под смартфоны, планшеты и ПК</li>
+              <li>Формы заявок, валидация контактов и быстрая связь в мессенджерах</li>
+              <li>Подключение 2ГИС и Яндекс Карт, базовая SEO-подготовка</li>
+            </ul>
+            <button type="button" class="button button-outline" data-plan="basic" aria-haspopup="dialog">Подробнее <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="price-card price-featured">
+            <div class="price-meta"><span class="price-index">02 //</span><span class="price-badge">Оптимально</span><span class="price-duration">3–5 дней</span></div>
+            <h3>Интерактив</h3>
+            <p class="price"><small>от</small> 7&nbsp;000&nbsp;₽</p>
+            <p class="price-description">Для бизнеса, которому нужны тёплые заявки.</p>
+            <ul>
+              <li>Всё, что входит в формат «Базовый»</li>
+              <li>Интерактив под вашу задачу — от расчёта цены и квизов до каталогов, фильтров, бронирования и визуальных сравнений</li>
+              <li>Продуманный сценарий страницы, который подводит посетителя к заявке</li>
+            </ul>
+            <button type="button" class="button button-accent" data-plan="interactive" aria-haspopup="dialog">Подробнее <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="price-card">
+            <div class="price-meta"><span class="price-index">03 //</span><span class="price-duration">от 5 дней</span></div>
+            <h3>Флагман</h3>
+            <p class="price"><small>от</small> 12&nbsp;000&nbsp;₽</p>
+            <p class="price-description">Для сложных проектов, которым важно выделиться среди конкурентов.</p>
+            <ul>
+              <li>Нестандартная архитектура, индивидуальная графика и фирменные акценты</li>
+              <li>Связка нескольких механик — симуляторы, схемы, динамичные расчёты, анимации и живые фоны</li>
+              <li>Многостраничная структура или нестандартный функционал под сложный продукт</li>
+            </ul>
+            <button type="button" class="button button-outline" data-plan="flagship" aria-haspopup="dialog">Подробнее <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts section-dark" id="contacts" aria-labelledby="contacts-title" tabindex="-1">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <p class="eyebrow"><span class="marker"></span> Контакты</p>
+            <h2 class="section-title" id="contacts-title">Обсудить проект</h2>
+            <p>Напишите в&nbsp;любой удобный мессенджер — расскажите про ваш бизнес и&nbsp;какой формат из шоурума ближе. Подскажу, какая структура даст больше заявок.</p>
+          </div>
+          <div class="contact-actions">
+            <p class="contact-hint" id="contact-hint" hidden><span>Ориентир:</span> <strong id="contact-selection"></strong></p>
+            <div class="contact-links">
+              <a class="contact-link contact-primary" href="https://t.me/enthusiast1c" target="_blank" rel="noopener"><svg class="icon contact-logo" aria-hidden="true"><use href="#i-telegram"/></svg> Telegram <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="contact-link" href="https://vk.ru/enthusia.stic" target="_blank" rel="noopener"><svg class="icon contact-logo" aria-hidden="true"><use href="#i-vk"/></svg> ВКонтакте <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <p class="copyright">© Карелин Никита (Enthusiast1c) · Разработка сайтов</p>
+      </div>
+    </section>
   </main>
+  <dialog class="plan-dialog" aria-labelledby="plan-title">
+    <div class="plan-dialog-inner">
+      <header class="plan-dialog-header">
+        <div>
+          <p class="plan-index" id="plan-index"></p>
+          <h2 id="plan-title"></h2>
+          <p class="plan-terms"><span id="plan-price"></span><span id="plan-duration"></span></p>
+        </div>
+        <button class="plan-close" type="button" aria-label="Закрыть окно" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <section class="plan-section">
+        <h3>Кому подойдёт</h3>
+        <p id="plan-audience"></p>
+      </section>
+      <section class="plan-section">
+        <h3>Что входит в разработку</h3>
+        <ul class="plan-features" id="plan-features"></ul>
+      </section>
+      <section class="plan-section">
+        <h3>Как проходит работа</h3>
+        <ol class="plan-steps">
+          <li>Обсуждение</li>
+          <li>Прототип</li>
+          <li>Разработка</li>
+          <li>Запуск</li>
+        </ol>
+      </section>
+      <div class="plan-actions">
+        <a class="button button-accent" id="discuss-plan" href="#contacts">Обсудить этот формат <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
