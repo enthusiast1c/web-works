@@ -302,7 +302,7 @@ img { display: block; max-width: 100%; }
 }
 
 @media (width < 768px) {
-  .pricing-grid { display: flex; gap: 12px; overflow-x: auto; padding-block: 4px 11px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pricing-grid { position: relative; display: flex; gap: 12px; overflow-x: auto; padding-block: 4px 11px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .pricing-grid::-webkit-scrollbar { display: none; }
   .pricing-grid::before, .pricing-grid::after { flex: 0 0 max(0px, calc(8% - 12px)); content: ""; }
   .pricing-grid .price-card { flex: 0 0 84%; scroll-snap-align: center; }

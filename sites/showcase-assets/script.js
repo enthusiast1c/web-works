@@ -92,6 +92,7 @@ const contactHint = document.querySelector("#contact-hint");
 const contactSelection = document.querySelector("#contact-selection");
 const pricingGrid = document.querySelector("#pricing-grid");
 const pricingCards = [...pricingGrid.querySelectorAll(".price-card")];
+const featuredPriceCard = pricingGrid.querySelector(".price-featured");
 const pricingControls = document.querySelector(".pricing-carousel-controls");
 const pricingDots = [...pricingControls.querySelectorAll(".pricing-dots button")];
 const mobilePricing = matchMedia("(width < 768px)");
@@ -161,17 +162,15 @@ function showContactHint() {
   contactHint.hidden = values.length === 0;
 }
 
-function pricingOffset(card) {
-  const area = pricingGrid.getBoundingClientRect();
-  const item = card.getBoundingClientRect();
-  return item.left + item.width / 2 - area.left - area.width / 2;
+function pricingCenter(card) {
+  return card.offsetLeft - (pricingGrid.clientWidth - card.clientWidth) / 2;
 }
 
 function schedulePricingDots() {
   if (!mobilePricing.matches || pricingAnimation) return;
   pricingAnimation = requestAnimationFrame(() => {
     pricingAnimation = 0;
-    const distances = pricingCards.map(card => Math.abs(pricingOffset(card)));
+    const distances = pricingCards.map(card => Math.abs(pricingCenter(card) - pricingGrid.scrollLeft));
     const active = distances.indexOf(Math.min(...distances));
     for (const [index, dot] of pricingDots.entries()) {
       dot.setAttribute("aria-current", String(index === active));
@@ -181,6 +180,8 @@ function schedulePricingDots() {
 
 function updatePricingLayout() {
   planDialogBody.tabIndex = mobilePricing.matches ? 0 : -1;
+  if (!mobilePricing.matches) return;
+  pricingGrid.scrollTo({ left: pricingCenter(featuredPriceCard), behavior: "instant" });
   schedulePricingDots();
 }
 
@@ -251,7 +252,7 @@ document.querySelector("#similar-project").addEventListener("click", () => {
 
 for (const [index, dot] of pricingDots.entries()) {
   dot.addEventListener("click", () => {
-    pricingGrid.scrollTo({ left: pricingGrid.scrollLeft + pricingOffset(pricingCards[index]) });
+    pricingGrid.scrollTo({ left: pricingCenter(pricingCards[index]) });
   });
 }
 
